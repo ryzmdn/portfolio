@@ -4,13 +4,13 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { Section } from '@/components/Section'
 import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import portraitImage from '@/images/portrait.jpg'
 
 function SocialLink({
   className,
@@ -50,7 +50,7 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'I’m Rizky Ramadhan. I’m a Full-Stack & Cloud Architect based in Jakarta, bridging software engineering with Generative AI.',
+    "I'm Rizky Ramadhan. I'm a Full-Stack & Cloud Architect based in Jakarta, bridging software engineering with Generative AI.",
 }
 
 export default function About() {
@@ -69,21 +69,21 @@ export default function About() {
           </div>
         </div>
         <div className="lg:order-first lg:row-span-2">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            I’m Rizky Ramadhan. I live in Greater Jakarta, where I architect
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I architect
             intelligent systems.
           </h1>
-          <div className="mt-6 space-y-7 text-base text-muted-foreground">
+          <div className="mt-6 space-y-7 leading-6 text-muted-foreground">
             <p>
-              I’m a Full-Stack Engineer, Cloud Architect, and AI Alchemist. I
-              don’t just write code—I craft scalable, bulletproof system
+              I&apos;m a Full-Stack Engineer, Cloud Architect, and AI Alchemist. I
+              don&apos;t just write code—I craft scalable, bulletproof system
               architectures from the ground up. My core strength lies at the
               intersection of Web and Mobile Development, clean UI/UX,
               DevOps/Cloud Automation, and robust Quality Assurance, all wrapped
               in a modern tech stack.
             </p>
             <p>
-              To me, AI is no longer the future—it is today’s baseline. I
+              To me, AI is no longer the future—it is today&apos;s baseline. I
               actively infuse Generative AI and Personal Intelligence into every
               product layer, creating user experiences that are not only
               personal, but genuinely intelligent. From designing smooth CI/CD
@@ -109,20 +109,19 @@ export default function About() {
           </div>
         </div>
         <div className="lg:pl-20">
-          <ul role="list">
-            <SocialLink href="#" icon={XIcon}>
+          <ul className="space-y-4">
+            <SocialLink href="https://x.com/ryzmdn" icon={XIcon}>
               Follow on X
             </SocialLink>
-            <SocialLink href="#" icon={InstagramIcon} className="mt-4">
+            <SocialLink href="https://instagram.com/ryzmdn" icon={InstagramIcon}>
               Follow on Instagram
             </SocialLink>
-            <SocialLink href="#" icon={GitHubIcon} className="mt-4">
+            <SocialLink href="https://github.com/ryzmdn" icon={GitHubIcon}>
               Follow on GitHub
             </SocialLink>
             <SocialLink
               href="https://www.linkedin.com/in/ryzmdn"
               icon={LinkedInIcon}
-              className="mt-4"
             >
               Follow on LinkedIn
             </SocialLink>
@@ -135,6 +134,220 @@ export default function About() {
             </SocialLink>
           </ul>
         </div>
+      </div>
+
+      <div className="mt-20 space-y-20 border-t border-border pt-16 sm:mt-24 sm:pt-20">
+        <Section title="Experience">
+          <ul className="space-y-10">
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Universitas Pamulang
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Aug 2025 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                IT Specialist (LPM) · Laboratory Assistant · Web Administrator
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Managing internal quality assurance systems and academic
+                evaluation data for Lembaga Penjaminan Mutu (LPM), maintaining
+                digital lab operations and mentoring practicum students, and
+                handling end-to-end CMS web content and performance optimization.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Matcha Labs
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Jul 2026 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Founder &amp; Project Manager
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Leading experimental full-stack builds, crafting modern
+                developer templates, and shipping real-world web platforms that
+                deliver measurable impact.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Google Developers Group
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Apr 2026 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Community Associate · South Jakarta
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Organizing developer workshops, tech talks, and collaborative
+                programs to foster an inclusive, up-to-date engineering
+                community.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Freelance Engineering &amp; Design (Contra, Upwork, Envato,
+                  Freelancer.com)
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Oct 2024 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Freelance Web Designer &amp; Developer
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Crafting pixel-perfect UI templates, wireframes, interactive
+                prototypes, and responsive, high-converting web applications for
+                global clients.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  ShopeePay · Novo Club by Paragon Corp · Google
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Apr 2026 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                SPARK Agent · Community Associate · Google Student Ambassador
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Driving digital product adoption, youth leadership initiatives
+                (Top 300 Sociopreneur), and campus-wide Google AI education and
+                brand advocacy.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Coding Camp powered by DBS Foundation &amp; MS Digital Printing
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  2021 – Jul 2026
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Full-Stack Web Developer Cohort · IT Associate
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Completed intensive end-to-end web development training from
+                UI slicing to back-end logic, building on early IT and digital
+                operations experience.
+              </p>
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Education">
+          <ul className="space-y-8">
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Universitas Pamulang
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Aug 2023 – Aug 2027
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Bachelor of Engineering (BE), Computer Science
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  SMK Islamiyah Ciputat
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Jul 2020 – May 2023
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Intermedia / Multimedia
+              </p>
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Honors & Certifications">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                Honors &amp; Awards
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
+                <li>
+                  Google Student Ambassador 2026 — Selected among 81,000+
+                  applicants nationwide
+                </li>
+                <li>Top 300 Sociopreneur — Novo Club by Paragon Corp</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                Certifications
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
+                <li>Career &amp; Productivity Acceleration with Gemini</li>
+                <li>Spec-Driven Development with Kiro</li>
+                <li>AI Fundamentals</li>
+                <li>JavaScript &amp; Web Programming Fundamentals</li>
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Skills & Languages">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                Top Skills
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {[
+                  'Software Development',
+                  'Full-Stack & Cloud',
+                  'Generative AI',
+                  'Data Mining',
+                  'Computer Networking',
+                  'UI/UX & QA',
+                ].map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                Languages
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <li>Indonesian — Native or Bilingual</li>
+                <li>English — Elementary</li>
+                <li>Japanese — Elementary</li>
+                <li>Arabic — Elementary</li>
+              </ul>
+            </div>
+          </div>
+        </Section>
       </div>
     </Container>
   )
