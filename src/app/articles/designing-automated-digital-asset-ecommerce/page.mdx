@@ -1,0 +1,47 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+
+export const article = {
+  author: 'Rizky Ramadhan',
+  date: '2026-09-24',
+  title: 'Designing an Automated Digital Asset E-Commerce Platform',
+  description:
+    'Lessons from architecting an integrated digital asset marketplace for RemeFlow Digital Agency with automated payment verification and license key management.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Selling digital products—templates, software licenses, design kits, and developer tools—looks simple on the surface. In practice, manual order verification and spreadsheet-based license tracking quickly become a bottleneck as soon as order volume grows.
+
+## Automating the Entire Purchase Lifecycle
+
+While developing the integrated e-commerce platform for RemeFlow Digital Agency, our goal was to eliminate manual operational friction from checkout to asset delivery. Every purchase needed to trigger an atomic, verifiable workflow:
+
+1. **Instant Payment Webhooks:** Verify transaction signatures before unlocking any entitlement.
+2. **Automated License Provisioning:** Generate unique, revocable license keys tied to the buyer’s account and product tier.
+3. **Secure Asset Delivery:** Issue short-lived, signed download URLs rather than exposing static storage buckets.
+
+```ts
+export function createLicenseEntitlement(orderId: string, productId: string) {
+  const issuedAt = new Date().toISOString()
+
+  return {
+    orderId,
+    productId,
+    status: 'active' as const,
+    issuedAt,
+  }
+}
+```
+
+## Balancing Security and User Experience
+
+A great digital storefront should never make legitimate customers jump through hoops. By combining idempotent webhook handlers with clear dashboard access for buyers, we kept support overhead minimal while ensuring every license remained traceable and secure.
+
+## What I Took Away
+
+Building e-commerce automation reinforced a principle I apply to every system: whenever a team repeats a manual operational task more than twice, it belongs in a well-tested, automated pipeline.

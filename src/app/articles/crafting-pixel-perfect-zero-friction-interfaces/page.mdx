@@ -1,0 +1,51 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+
+export const article = {
+  author: 'Rizky Ramadhan',
+  date: '2026-03-15',
+  title: 'Crafting Pixel-Perfect, Zero-Friction Web Interfaces',
+  description:
+    'How I bridge user research, Figma prototyping, and modern frontend engineering to build clean, responsive, and high-converting digital experiences.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Users rarely read documentation before judging a product—they judge it within seconds of their first interaction. Working across freelance projects on Contra, Upwork, Envato, and Freelancer.com taught me that great frontend engineering is equal parts visual craft and technical discipline.
+
+## Where Design Meets Engineering
+
+Too often, design and implementation live in separate worlds. A layout looks great in Figma, but breaks on real viewports, lacks keyboard accessibility, or ships with heavy layout shifts. Bridging that gap starts with treating UI architecture as a first-class engineering problem:
+
+- **Consistent Spacing & Typography:** Establish a clear visual rhythm so every page feels cohesive.
+- **Responsive by Default:** Design fluidly from mobile viewports up to wide desktop displays.
+- **Zero-Friction Interactions:** Subtle transitions, clear focus states, and instant feedback make interfaces feel alive without getting in the user’s way.
+
+```tsx
+export function SurfaceCard({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="rounded-2xl border border-zinc-200/70 p-6 dark:border-zinc-800">
+      <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        {title}
+      </h3>
+      <div className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        {children}
+      </div>
+    </section>
+  )
+}
+```
+
+## Shipping Experiences People Enjoy Using
+
+Whether I’m building reusable UI templates for global creators or custom web apps for clients, the goal stays the same: make every interaction feel natural, fast, and intentional.
