@@ -12,21 +12,17 @@ import {
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import logoAirbnb from '@/images/logos/airbnb.svg'
-import logoFacebook from '@/images/logos/facebook.svg'
-import logoPlanetaria from '@/images/logos/planetaria.svg'
-import logoStarbucks from '@/images/logos/starbucks.svg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 import { MailIcon, ArrowRightIcon, BriefcaseIcon } from 'lucide-react'
 
 const gallery = [
-  "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492845/SAVE_20261121_203720_thuiuj.jpg",
-  "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492838/SAVE_20261121_203712_dr1w7n.jpg",
-  "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492832/IMG_20260429_163410_cgkjcy.jpg",
-  "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492826/IMG_20260731_142814_iwhw4v.jpg",
-  "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492819/IMG_20261125_152605_kfxqfb.jpg"
-];
+  'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492845/SAVE_20261121_203720_thuiuj.jpg',
+  'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492838/SAVE_20261121_203712_dr1w7n.jpg',
+  'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492832/IMG_20260429_163410_cgkjcy.jpg',
+  'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492826/IMG_20260731_142814_iwhw4v.jpg',
+  'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492819/IMG_20261125_152605_kfxqfb.jpg',
+]
 
 function Article({ article }: { article: ArticleWithSlug }) {
   return (
@@ -104,8 +100,14 @@ function Role({ role }: { role: Role }) {
 
   return (
     <li className="flex gap-4">
-      <div className="relative mt-1 flex size-10 flex-none items-center justify-center rounded-full bg-card shadow-sm shadow-foreground/5 ring-1 ring-border">
-        <Image src={role.logo} alt="logo" className="size-full" fill unoptimized />
+      <div className="relative mt-1 flex size-10 flex-none items-center justify-center rounded-full bg-card shadow-sm ring-1 shadow-foreground/5 ring-border">
+        <Image
+          src={role.logo}
+          alt="logo"
+          className="size-full"
+          fill
+          unoptimized
+        />
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -133,7 +135,7 @@ function Resume() {
     {
       company: 'Universitas Pamulang',
       title: 'IT Specialist & Lab Assistant',
-      logo: "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/unpam_w1rwbx.jpg",
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/unpam_w1rwbx.jpg',
       start: 'Aug 2025',
       end: {
         label: 'Present',
@@ -143,7 +145,7 @@ function Resume() {
     {
       company: 'Google Developers Group',
       title: 'Community Associate',
-      logo: "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/google-developers-svgrepo-com_nnakwg.svg",
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/google-developers-svgrepo-com_nnakwg.svg',
       start: 'Apr 2026',
       end: {
         label: 'Present',
@@ -153,7 +155,7 @@ function Resume() {
     {
       company: 'Matcha Labs',
       title: 'Founder & Project Manager',
-      logo: "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/MATCHALABS_tyqt25.jpg",
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/MATCHALABS_tyqt25.jpg',
       start: 'Jul 2026',
       end: {
         label: 'Present',
@@ -163,7 +165,7 @@ function Resume() {
     {
       company: 'Google',
       title: 'Google Student Ambassador',
-      logo: "https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493700/google-svgrepo-com_uvtsj6.svg",
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493700/google-svgrepo-com_uvtsj6.svg',
       start: 'Apr 2026',
       end: 'Aug 2026',
     },
@@ -192,7 +194,13 @@ function Resume() {
 }
 
 function Photos() {
-  const rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
+  const rotations = [
+    'rotate-2',
+    '-rotate-2',
+    'rotate-2',
+    'rotate-2',
+    '-rotate-2',
+  ]
 
   return (
     <div className="mt-16 sm:mt-20">
@@ -258,22 +266,26 @@ const focusAreas = [
   {
     number: '01',
     title: 'Full-Stack Architecture',
-    description: 'Type-safe web & mobile applications built with clean, maintainable foundations.',
+    description:
+      'Type-safe web & mobile applications built with clean, maintainable foundations.',
   },
   {
     number: '02',
     title: 'Cloud & CI/CD',
-    description: 'Automated delivery pipelines and cost-aware infrastructure designed to scale.',
+    description:
+      'Automated delivery pipelines and cost-aware infrastructure designed to scale.',
   },
   {
     number: '03',
     title: 'Generative AI',
-    description: 'Practical AI & Personal Intelligence woven directly into everyday user flows.',
+    description:
+      'Practical AI & Personal Intelligence woven directly into everyday user flows.',
   },
   {
     number: '04',
     title: 'UI/UX & Quality',
-    description: 'Pixel-perfect, responsive interfaces backed by rigorous quality assurance.',
+    description:
+      'Pixel-perfect, responsive interfaces backed by rigorous quality assurance.',
   },
 ]
 

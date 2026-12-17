@@ -37,7 +37,7 @@ function MobileNavigation(
 ) {
   return (
     <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg shadow-foreground/5 ring-1 ring-border backdrop-blur hover:ring-foreground/20">
+      <PopoverButton className="group flex items-center rounded-full bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur hover:ring-foreground/20">
         Menu
         <ChevronDown className="ml-3 h-auto w-2 stroke-muted-foreground group-hover:stroke-foreground" />
       </PopoverButton>
@@ -87,9 +87,7 @@ function NavItem({
         href={href}
         className={clsx(
           'relative block px-3 py-2 transition',
-          isActive
-            ? 'text-primary'
-            : 'hover:text-primary',
+          isActive ? 'text-primary' : 'hover:text-primary',
         )}
       >
         {children}
@@ -104,7 +102,7 @@ function NavItem({
 function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
   return (
     <nav {...props}>
-      <ul className="flex rounded-full bg-card/90 px-3 text-sm font-medium text-foreground shadow-lg shadow-foreground/5 ring-1 ring-border backdrop-blur">
+      <ul className="flex rounded-full bg-card/90 px-3 text-sm font-medium text-foreground shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur">
         <NavItem href="/about">About</NavItem>
         <NavItem href="/articles">Articles</NavItem>
         <NavItem href="/projects">Projects</NavItem>
@@ -130,11 +128,11 @@ function ThemeToggle() {
     <button
       type="button"
       aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
-      className="group rounded-full bg-card/90 px-3 py-2 shadow-lg shadow-foreground/5 ring-1 ring-border backdrop-blur transition hover:ring-foreground/20"
+      className="group rounded-full bg-card/90 px-3 py-2 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur transition hover:ring-foreground/20"
       onClick={() => setTheme(otherTheme)}
     >
       <SunIcon className="size-6 fill-muted stroke-muted-foreground transition group-hover:fill-accent group-hover:stroke-foreground dark:hidden" />
-      <MoonIcon className="hidden size-6 fill-muted stroke-muted-foreground transition dark:block group-hover:stroke-foreground" />
+      <MoonIcon className="hidden size-6 fill-muted stroke-muted-foreground transition group-hover:stroke-foreground dark:block" />
     </button>
   )
 }
@@ -153,7 +151,7 @@ function AvatarContainer({
     <div
       className={clsx(
         className,
-        'size-10 rounded-full bg-card/90 p-0.5 shadow-lg shadow-foreground/5 ring-1 ring-border backdrop-blur',
+        'size-10 rounded-full bg-card/90 p-0.5 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur',
       )}
       {...props}
     />
@@ -326,7 +324,7 @@ export function Header() {
               >
                 <div className="relative">
                   <AvatarContainer
-                    className="absolute left-0 top-3 origin-left transition-opacity"
+                    className="absolute top-3 left-0 origin-left transition-opacity"
                     style={{
                       opacity: 'var(--avatar-border-opacity, 0)',
                       transform: 'var(--avatar-border-transform)',

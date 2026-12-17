@@ -17,9 +17,7 @@ export function SimpleLayout({
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-6 text-base text-muted-foreground">
-            {intro}
-          </p>
+          <p className="mt-6 text-base text-muted-foreground">{intro}</p>
         </header>
       </FadeIn>
       {children && (

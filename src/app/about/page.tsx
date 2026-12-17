@@ -71,13 +71,13 @@ export default function About() {
         </FadeIn>
         <FadeIn immediate className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I architect
-            intelligent systems.
+            I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I
+            architect intelligent systems.
           </h1>
           <div className="mt-6 space-y-7 leading-6 text-muted-foreground">
             <p>
-              I&apos;m a Full-Stack Engineer, Cloud Architect, and AI Alchemist. I
-              don&apos;t just write code—I craft scalable, bulletproof system
+              I&apos;m a Full-Stack Engineer, Cloud Architect, and AI Alchemist.
+              I don&apos;t just write code—I craft scalable, bulletproof system
               architectures from the ground up. My core strength lies at the
               intersection of Web and Mobile Development, clean UI/UX,
               DevOps/Cloud Automation, and robust Quality Assurance, all wrapped
@@ -114,7 +114,10 @@ export default function About() {
             <SocialLink href="https://x.com/ryzmdn" icon={XIcon}>
               Follow on X
             </SocialLink>
-            <SocialLink href="https://instagram.com/ryzmdn" icon={InstagramIcon}>
+            <SocialLink
+              href="https://instagram.com/ryzmdn"
+              icon={InstagramIcon}
+            >
               Follow on Instagram
             </SocialLink>
             <SocialLink href="https://github.com/ryzmdn" icon={GitHubIcon}>
@@ -156,7 +159,8 @@ export default function About() {
                 Managing internal quality assurance systems and academic
                 evaluation data for Lembaga Penjaminan Mutu (LPM), maintaining
                 digital lab operations and mentoring practicum students, and
-                handling end-to-end CMS web content and performance optimization.
+                handling end-to-end CMS web content and performance
+                optimization.
               </p>
             </li>
             <li>
@@ -235,7 +239,8 @@ export default function About() {
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  Coding Camp powered by DBS Foundation &amp; MS Digital Printing
+                  Coding Camp powered by DBS Foundation &amp; MS Digital
+                  Printing
                 </h3>
                 <span className="text-sm text-muted-foreground">
                   2021 – Jul 2026
@@ -245,8 +250,8 @@ export default function About() {
                 Full-Stack Web Developer Cohort · IT Associate
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Completed intensive end-to-end web development training from
-                UI slicing to back-end logic, building on early IT and digital
+                Completed intensive end-to-end web development training from UI
+                slicing to back-end logic, building on early IT and digital
                 operations experience.
               </p>
             </li>

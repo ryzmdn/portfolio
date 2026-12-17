@@ -18,10 +18,7 @@ export function Section({
         className="md:border-l md:border-border md:pl-6"
       >
         <div className="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4">
-          <h2
-            id={id}
-            className="text-sm font-semibold text-foreground"
-          >
+          <h2 id={id} className="text-sm font-semibold text-foreground">
             {title}
           </h2>
           <div className="md:col-span-3">{children}</div>
