@@ -59,7 +59,7 @@ export default function About() {
     <Container className="mt-16 sm:mt-32">
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <FadeIn immediate delay={0.1} className="lg:pl-20">
-          <div className="relative size-96 max-w-xs px-2.5 lg:max-w-none">
+          <div className="relative size-80 max-w-xs px-2.5 lg:max-w-none">
             <Image
               src="https://res.cloudinary.com/dhaonb1vn/image/upload/v1797389217/me_2_ysjief.jpg"
               alt="Me standing in front of the Singapore Flyer, wearing a black jacket and a black cap, with my hands in my pockets."
