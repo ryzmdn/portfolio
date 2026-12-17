@@ -37,9 +37,7 @@ export interface IntelligenceRequest {
   prompt: string
 }
 
-export async function generateStructuredResponse(
-  input: IntelligenceRequest,
-) {
+export async function generateStructuredResponse(input: IntelligenceRequest) {
   const sanitizedPrompt = input.prompt.trim()
 
   if (!sanitizedPrompt) {
