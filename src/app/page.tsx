@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
+import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -251,12 +252,16 @@ function Photos() {
 
   return (
     <div className="mt-16 sm:mt-20">
-      <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
+      <FadeInStagger
+        immediate
+        faster
+        className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8"
+      >
         {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
-          <div
+          <FadeInItem
             key={image.src}
             className={clsx(
-              'relative aspect-[9/10] w-44 flex-none overflow-hidden rounded-xl bg-muted sm:w-72 sm:rounded-2xl',
+              'relative aspect-[9/10] w-44 flex-none overflow-hidden rounded-xl bg-muted transition-transform duration-300 ease-out hover:scale-[1.03] sm:w-72 sm:rounded-2xl',
               rotations[imageIndex % rotations.length],
             )}
           >
@@ -266,9 +271,9 @@ function Photos() {
               sizes="(min-width: 640px) 18rem, 11rem"
               className="absolute inset-0 size-full object-cover"
             />
-          </div>
+          </FadeInItem>
         ))}
-      </div>
+      </FadeInStagger>
     </div>
   )
 }
@@ -339,7 +344,7 @@ export default async function Home() {
   return (
     <>
       <Container className="mt-12 sm:mt-16">
-        <div className="max-w-3xl">
+        <FadeIn immediate className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-primary" />
             Full-Stack &amp; Cloud Architect · AI Alchemist
@@ -390,28 +395,28 @@ export default async function Home() {
               />
             </div>
           </div>
-        </div>
+        </FadeIn>
       </Container>
 
       <Photos />
 
       <Container className="mt-20 sm:mt-24">
-        <div className="grid grid-cols-2 gap-6 border-y border-border py-8 sm:grid-cols-4">
+        <FadeInStagger className="grid grid-cols-2 gap-6 border-y border-border py-8 sm:grid-cols-4">
           {highlights.map((item) => (
-            <div key={item.label}>
+            <FadeInItem key={item.label}>
               <p className="text-2xl font-semibold tracking-tight text-foreground">
                 {item.value}
               </p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 {item.label}
               </p>
-            </div>
+            </FadeInItem>
           ))}
-        </div>
+        </FadeInStagger>
       </Container>
 
       <Container className="mt-20 sm:mt-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <FadeIn className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Selected Work</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -425,45 +430,46 @@ export default async function Home() {
             All projects
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
-        </div>
+        </FadeIn>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <FadeInStagger className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {featuredProjects.map((project) => (
-            <Link
-              key={project.name}
-              href={project.href}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition hover:border-foreground/20 hover:bg-muted/40"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{project.category}</span>
-                  <span className="font-mono">{project.number}</span>
+            <FadeInItem key={project.name} className="flex">
+              <Link
+                href={project.href}
+                className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/40"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>{project.category}</span>
+                    <span className="font-mono">{project.number}</span>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-foreground transition group-hover:text-primary">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {project.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-foreground transition group-hover:text-primary">
-                  {project.name}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {project.description}
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Link>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            </FadeInItem>
           ))}
-        </div>
+        </FadeInStagger>
       </Container>
 
       <Container className="mt-20 sm:mt-24">
         <div className="border-t border-border pt-16 sm:pt-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <FadeIn className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
               <p className="text-sm font-medium text-primary">Capabilities</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -477,11 +483,11 @@ export default async function Home() {
               Explore expertise
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
-          </div>
+          </FadeIn>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <FadeInStagger className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {focusAreas.map((area) => (
-              <div
+              <FadeInItem
                 key={area.number}
                 className="border-t border-border pt-5"
               >
@@ -494,9 +500,9 @@ export default async function Home() {
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {area.description}
                 </p>
-              </div>
+              </FadeInItem>
             ))}
-          </div>
+          </FadeInStagger>
         </div>
       </Container>
 
@@ -504,7 +510,7 @@ export default async function Home() {
         <div className="border-t border-border pt-16 sm:pt-20">
           <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
             <div className="flex flex-col gap-12">
-              <div className="flex items-end justify-between gap-4">
+              <FadeIn className="flex items-end justify-between gap-4">
                 <div>
                   <p className="text-sm font-medium text-primary">Writing</p>
                   <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
@@ -518,15 +524,17 @@ export default async function Home() {
                   All articles
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
-              </div>
-              <div className="flex flex-col gap-14">
+              </FadeIn>
+              <FadeInStagger className="flex flex-col gap-14">
                 {articles.map((article) => (
-                  <Article key={article.slug} article={article} />
+                  <FadeInItem key={article.slug}>
+                    <Article article={article} />
+                  </FadeInItem>
                 ))}
-              </div>
+              </FadeInStagger>
             </div>
 
-            <div className="space-y-8 lg:pl-16 xl:pl-24">
+            <FadeIn delay={0.1} className="space-y-8 lg:pl-16 xl:pl-24">
               <Resume />
               <Newsletter />
               <div className="rounded-2xl border border-border bg-card/40 p-6">
@@ -556,7 +564,7 @@ export default async function Home() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </Container>

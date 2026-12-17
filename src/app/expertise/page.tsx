@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
+import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
 
 const capabilities = [
   {
@@ -72,87 +73,93 @@ function ArrowIcon() {
 export default function Expertise() {
   return (
     <Container className="mt-16 sm:mt-24">
-      <header className="max-w-3xl">
-        <p className="text-sm font-medium text-primary">Capabilities · Engineering · Design</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          From a rough idea to a thoughtful digital product.
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-          I work across software engineering, cloud systems, AI, and interface design. Bringing these disciplines together helps me see both the experience people use and the systems that make it work.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {['Build', 'Automate', 'Integrate AI', 'Design'].map((item) => (
-            <span key={item} className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground">
-              {item}
-            </span>
-          ))}
-        </div>
-      </header>
+      <FadeIn immediate>
+        <header className="max-w-3xl">
+          <p className="text-sm font-medium text-primary">Capabilities · Engineering · Design</p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            From a rough idea to a thoughtful digital product.
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
+            I work across software engineering, cloud systems, AI, and interface design. Bringing these disciplines together helps me see both the experience people use and the systems that make it work.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {['Build', 'Automate', 'Integrate AI', 'Design'].map((item) => (
+              <span key={item} className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                {item}
+              </span>
+            ))}
+          </div>
+        </header>
+      </FadeIn>
 
       <section aria-labelledby="capabilities-heading" className="mt-16 sm:mt-20">
-        <div className="border-b border-border pb-5">
+        <FadeIn className="border-b border-border pb-5">
           <p className="text-sm font-medium text-primary">What I bring to a project</p>
           <h2 id="capabilities-heading" className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
             Connected capabilities
           </h2>
-        </div>
+        </FadeIn>
         <div className="divide-y divide-border border-b border-border">
           {capabilities.map((item) => (
-            <article key={item.number} className="grid gap-5 py-8 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-8 sm:py-10">
-              <p className="font-mono text-sm text-muted-foreground">/{item.number}</p>
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.65fr)] lg:gap-12">
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{item.description}</p>
+            <FadeIn key={item.number}>
+              <article className="grid gap-5 py-8 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-8 sm:py-10">
+                <p className="font-mono text-sm text-muted-foreground">/{item.number}</p>
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.65fr)] lg:gap-12">
+                  <div>
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{item.description}</p>
+                  </div>
+                  <div className="space-y-4">
+                    <ul className="flex flex-wrap gap-2" aria-label={`${item.title} areas`}>
+                      {item.areas.map((area) => (
+                        <li key={area} className="rounded-md bg-muted px-2.5 py-1 text-xs text-muted-foreground">{area}</li>
+                      ))}
+                    </ul>
+                    <Link href={item.href} className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary">
+                      <span className="text-muted-foreground">In practice:</span> {item.example} <ArrowIcon />
+                    </Link>
+                  </div>
                 </div>
-                <div className="space-y-4">
-                  <ul className="flex flex-wrap gap-2" aria-label={`${item.title} areas`}>
-                    {item.areas.map((area) => (
-                      <li key={area} className="rounded-md bg-muted px-2.5 py-1 text-xs text-muted-foreground">{area}</li>
-                    ))}
-                  </ul>
-                  <Link href={item.href} className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary">
-                    <span className="text-muted-foreground">In practice:</span> {item.example} <ArrowIcon />
-                  </Link>
-                </div>
-              </div>
-            </article>
+              </article>
+            </FadeIn>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="workflow-heading" className="mt-16 sm:mt-20">
-        <div className="max-w-xl">
+        <FadeIn className="max-w-xl">
           <p className="text-sm font-medium text-primary">A clear path from idea to outcome</p>
           <h2 id="workflow-heading" className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
             How I approach the work
           </h2>
-        </div>
-        <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        </FadeIn>
+        <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {workflow.map(([number, title, description]) => (
-            <li key={number} className="border-t border-border pt-4">
+            <FadeInItem key={number} className="border-t border-border pt-4">
               <p className="font-mono text-xs text-muted-foreground">{number}</p>
               <h3 className="mt-3 text-sm font-semibold text-foreground">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-            </li>
+            </FadeInItem>
           ))}
-        </ol>
+        </FadeInStagger>
       </section>
 
-      <section className="mb-8 mt-16 rounded-2xl border border-border bg-card p-6 sm:mb-12 sm:mt-20 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
-        <div className="max-w-xl">
-          <p className="text-sm font-medium text-primary">Explore the work</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-            See these capabilities in context.
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Browse selected projects and the thinking behind the systems, interfaces, and products I’ve worked on.
-          </p>
-        </div>
-        <Link href="/projects" className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-80 sm:mt-0">
-          View projects <ArrowIcon />
-        </Link>
-      </section>
+      <FadeIn>
+        <section className="mb-8 mt-16 rounded-2xl border border-border bg-card p-6 sm:mb-12 sm:mt-20 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-primary">Explore the work</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+              See these capabilities in context.
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Browse selected projects and the thinking behind the systems, interfaces, and products I’ve worked on.
+            </p>
+          </div>
+          <Link href="/projects" className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-80 sm:mt-0">
+            View projects <ArrowIcon />
+          </Link>
+        </section>
+      </FadeIn>
     </Container>
   )
 }

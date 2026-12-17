@@ -1,6 +1,7 @@
 import { type Metadata } from 'next'
 
 import { Card } from '@/components/Card'
+import { FadeInItem, FadeInStagger } from '@/components/Motion'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
@@ -49,11 +50,13 @@ export default async function ArticlesIndex() {
       intro="All of my long-form thoughts on full-stack engineering, UI/UX design, DevOps, and building intelligent systems, collected in chronological order."
     >
       <div className="md:border-l md:border-border md:pl-6">
-        <div className="flex max-w-3xl flex-col space-y-16">
+        <FadeInStagger immediate className="flex max-w-3xl flex-col space-y-16">
           {articles.map((article) => (
-            <Article key={article.slug} article={article} />
+            <FadeInItem key={article.slug}>
+              <Article article={article} />
+            </FadeInItem>
           ))}
-        </div>
+        </FadeInStagger>
       </div>
     </SimpleLayout>
   )

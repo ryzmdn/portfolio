@@ -4,6 +4,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { FadeIn } from '@/components/Motion'
 import { Section } from '@/components/Section'
 import {
   GitHubIcon,
@@ -57,18 +58,18 @@ export default function About() {
   return (
     <Container className="mt-16 sm:mt-32">
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
-        <div className="lg:pl-20">
+        <FadeIn immediate delay={0.1} className="lg:pl-20">
           <div className="relative size-96 max-w-xs px-2.5 lg:max-w-none">
             <Image
               src="https://res.cloudinary.com/dhaonb1vn/image/upload/v1797389217/me_2_ysjief.jpg"
               alt="Me standing in front of the Singapore Flyer, wearing a black jacket and a black cap, with my hands in my pockets."
               fill
               sizes="(min-width: 1024px) 32rem, 20rem"
-              className="aspect-square rotate-3 rounded-2xl bg-muted object-cover"
+              className="aspect-square rotate-3 rounded-2xl bg-muted object-cover transition-transform duration-500 ease-out hover:rotate-1"
             />
           </div>
-        </div>
-        <div className="lg:order-first lg:row-span-2">
+        </FadeIn>
+        <FadeIn immediate className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
             I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I architect
             intelligent systems.
@@ -107,8 +108,8 @@ export default function About() {
               are smarter and future-proof.
             </p>
           </div>
-        </div>
-        <div className="lg:pl-20">
+        </FadeIn>
+        <FadeIn delay={0.15} className="lg:pl-20">
           <ul className="space-y-4">
             <SocialLink href="https://x.com/ryzmdn" icon={XIcon}>
               Follow on X
@@ -133,7 +134,7 @@ export default function About() {
               ryzmdn@gmail.com
             </SocialLink>
           </ul>
-        </div>
+        </FadeIn>
       </div>
 
       <div className="mt-20 space-y-20 border-t border-border pt-16 sm:mt-24 sm:pt-20">

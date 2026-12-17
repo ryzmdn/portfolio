@@ -1,4 +1,5 @@
 import { Layout } from '@/components/Layout'
+import { MotionProvider } from '@/components/Motion'
 import { cn } from "@/lib/utils";
 import { Inter } from "next/font/google";
 import { type Metadata } from 'next'
@@ -35,9 +36,11 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+          <MotionProvider>
             <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
+              <Layout>{children}</Layout>
+            </div>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
