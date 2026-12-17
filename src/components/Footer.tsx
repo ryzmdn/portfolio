@@ -30,7 +30,7 @@ export function Footer() {
                 <NavLink href="/about">About</NavLink>
                 <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/community">Community</NavLink>
-                <NavLink href="/uses">Uses</NavLink>
+                <NavLink href="/expertise">Expertise</NavLink>
               </div>
               <p className="text-sm text-muted-foreground">
                 &copy; {new Date().getFullYear()} Rizky Ramadhan. All rights

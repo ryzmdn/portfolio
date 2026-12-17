@@ -64,7 +64,7 @@ function MobileNavigation(
             <MobileNavItem href="/articles">Articles</MobileNavItem>
             <MobileNavItem href="/projects">Projects</MobileNavItem>
             <MobileNavItem href="/community">Community</MobileNavItem>
-            <MobileNavItem href="/uses">Uses</MobileNavItem>
+            <MobileNavItem href="/expertise">Expertise</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -109,7 +109,7 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
         <NavItem href="/articles">Articles</NavItem>
         <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/community">Community</NavItem>
-        <NavItem href="/uses">Uses</NavItem>
+        <NavItem href="/expertise">Expertise</NavItem>
       </ul>
     </nav>
   )
