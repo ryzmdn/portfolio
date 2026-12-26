@@ -43,12 +43,11 @@ export default async function Projects() {
             Selected work · 2024—2026
           </p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Projects built around real problems and useful outcomes.
+            Real problems. Thoughtful builds. Outcomes that matter.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-            A closer look at the products, systems, and community work I’ve
-            contributed to. Each case study covers the context, my approach, and
-            the difference the work is designed to make.
+            The products, systems, and community work I’ve helped bring to life.
+            Get the context, the decisions, and what each build makes possible.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             {[
@@ -112,7 +111,7 @@ export default async function Projects() {
                   <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
                     <div>
                       <dt className="text-sm font-semibold text-foreground">
-                        The challenge
+                        The real challenge
                       </dt>
                       <dd className="mt-2 text-sm leading-6 text-muted-foreground">
                         {project.challenge}
@@ -120,7 +119,7 @@ export default async function Projects() {
                     </div>
                     <div>
                       <dt className="text-sm font-semibold text-foreground">
-                        The approach
+                        How I tackled it
                       </dt>
                       <dd className="mt-2 text-sm leading-6 text-muted-foreground">
                         {project.approach}
@@ -128,7 +127,7 @@ export default async function Projects() {
                     </div>
                     <div className="rounded-xl bg-muted/60 p-5 sm:col-span-2 sm:p-6">
                       <dt className="text-sm font-semibold text-foreground">
-                        The impact
+                        What changed
                       </dt>
                       <dd className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
                         {project.impact}
@@ -154,7 +153,7 @@ export default async function Projects() {
                     <div className="space-y-3">
                       <p className="text-sm text-muted-foreground">
                         <span className="font-medium text-foreground">
-                          My role:
+                          My part:
                         </span>{' '}
                         {project.role}
                       </p>
@@ -192,7 +191,7 @@ export default async function Projects() {
           <div>
             <p className="text-sm font-medium text-primary">How I work</p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
-              Useful work starts with understanding the people behind it.
+              The best work starts with people, then gets into the details.
             </h2>
           </div>
           <FadeInStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -217,10 +216,10 @@ export default async function Projects() {
         <section className="mt-16 mb-8 rounded-2xl border border-border bg-card p-6 sm:mt-20 sm:mb-12 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">
-              Have a project in mind?
+              Got something worth building?
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-              Let’s make something useful.
+              Let’s turn that idea into something real.
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               I’m open to thoughtful collaborations across software, digital

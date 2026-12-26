@@ -9,24 +9,24 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Discover',
     description:
-      'Understand the audience, constraints, and what a useful outcome looks like.',
+      'Get clear on who it’s for, what’s in the way, and what success should feel like.',
   },
   {
     number: '02',
     title: 'Design',
     description:
-      'Map the experience and technical shape before committing to implementation details.',
+      'Shape the experience and the tech plan before the build gets real.',
   },
   {
     number: '03',
     title: 'Deliver',
     description:
-      'Build in clear, reviewable steps and keep quality visible throughout the work.',
+      'Ship in focused steps, with quality baked in from the first commit.',
   },
   {
     number: '04',
     title: 'Evolve',
     description:
-      'Use feedback and changing needs to guide the next improvements.',
+      'Learn from real feedback and keep making the product better.',
   },
 ]

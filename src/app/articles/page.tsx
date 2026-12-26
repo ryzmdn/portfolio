@@ -22,7 +22,7 @@ function Article({ article }: { article: ArticleWithSlug }) {
           {formatDate(article.date)}
         </Card.Eyebrow>
         <Card.Description>{article.description}</Card.Description>
-        <Card.Cta>Read article</Card.Cta>
+      <Card.Cta>Get into it</Card.Cta>
       </Card>
       <Card.Eyebrow
         as="time"
@@ -36,7 +36,7 @@ function Article({ article }: { article: ArticleWithSlug }) {
 }
 
 export const metadata: Metadata = {
-  title: 'Articles',
+    title: 'Ideas & notes',
   description:
     'All of my long-form thoughts on full-stack architecture, cloud automation, UI/UX, and Generative AI, collected in chronological order.',
 }
@@ -46,8 +46,8 @@ export default async function ArticlesIndex() {
 
   return (
     <SimpleLayout
-      title="Writing on software architecture, cloud automation, and Generative AI."
-      intro="All of my long-form thoughts on full-stack engineering, UI/UX design, DevOps, and building intelligent systems, collected in chronological order."
+      title="Notes from the build: software, cloud, AI, and the details between."
+      intro="Practical ideas from making full-stack products, shaping clean experiences, and figuring out where AI actually earns its place."
     >
       <div className="md:border-l md:border-border md:pl-6">
         <FadeInStagger immediate className="flex max-w-3xl flex-col space-y-16">

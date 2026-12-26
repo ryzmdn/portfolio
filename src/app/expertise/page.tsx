@@ -64,7 +64,7 @@ const capabilities = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Expertise',
+    title: 'What I do',
   description:
     'Explore Rizky Ramadhan’s capabilities across full-stack engineering, cloud automation, generative AI, and interface design.',
 }
@@ -208,11 +208,11 @@ export default function Expertise() {
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Explore the work</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-              See these capabilities in context.
+            See how the work comes together.
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Browse selected projects and the thinking behind the systems,
-              interfaces, and products I’ve worked on.
+            Explore the builds, decisions, and details behind the products and
+            systems I’ve helped ship.
             </p>
           </div>
           <Link

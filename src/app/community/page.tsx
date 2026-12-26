@@ -93,12 +93,12 @@ export default function Community() {
             Community · Learning · Leadership
           </p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Technology has more impact when we learn and build together.
+            Tech gets better when more people get to build it.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-            Alongside engineering, I contribute to developer communities, campus
-            technology education, and student support. These experiences keep my
-            work connected to the people it is meant to serve.
+            I’m here for the rooms where people trade ideas, learn by doing, and
+            leave with more confidence than they came in with. That means
+            developer meetups, campus learning, and showing up for students.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             {[
@@ -135,8 +135,7 @@ export default function Community() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground">
-            A few of the communities and learning environments I’m grateful to
-            be part of.
+              The people and spaces making tech feel more open, useful, and human.
           </p>
         </FadeIn>
 
@@ -181,7 +180,7 @@ export default function Community() {
               id="community-principles"
               className="mt-2 text-2xl font-semibold tracking-tight text-foreground"
             >
-              Good communities make it easier to keep growing.
+              Growth hits different when nobody has to do it solo.
             </h2>
           </div>
           <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -211,7 +210,7 @@ export default function Community() {
               A few reflections
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-              Community work is part of how I think about technology.
+              Better tech starts with people feeling welcome to shape it.
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               I’ve written about practical, inclusive developer communities and

@@ -71,23 +71,19 @@ export default function About() {
         </FadeIn>
         <FadeIn immediate className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I
-            architect intelligent systems.
+            I&apos;m Rizky Ramadhan, a Jakarta-based engineer who makes complex
+            ideas work in the real world.
           </h1>
           <div className="mt-6 space-y-7 leading-6 text-muted-foreground">
             <p>
-              I&apos;m a Full-Stack Engineer and Cloud Architect focused on
-              designing reliable, maintainable system architectures from the
-              ground up. My core strength lies at the intersection of Web and
-              Mobile Development, clean UI/UX, DevOps/Cloud Automation, and
-              disciplined Quality Assurance.
+              I&apos;m a full-stack engineer and cloud architect who cares about
+              the whole experience: useful flows, clean interfaces, dependable
+              systems, and code that stays easy to work with.
             </p>
             <p>
-              I treat AI as a practical engineering baseline, integrating
-              Generative AI and context-aware intelligence into product
-              workflows where it meaningfully improves usability. From CI/CD
-              pipelines and cloud workload optimization to automated QA, I build
-              systems engineered for production reliability and growth.
+              AI belongs in a product when it makes a real task easier. I bring
+              that same practical mindset to cloud automation, delivery, and QA:
+              reduce busywork, protect reliability, and leave room to grow.
             </p>
             <p>
               Currently pursuing my Bachelor of Engineering in Computer Science

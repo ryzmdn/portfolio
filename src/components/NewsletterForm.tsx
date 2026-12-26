@@ -23,10 +23,10 @@ export function NewsletterForm() {
     >
       <h2 className="flex text-sm font-semibold text-foreground">
         <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Stay up to date</span>
+        <span className="ml-3">The good stuff, in your inbox</span>
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Get notified when I publish new essays on architecture, cloud, and AI.
+        Fresh thinking on software, cloud, and AI. No noise, just useful ideas.
       </p>
       <input
         type="text"
@@ -40,8 +40,8 @@ export function NewsletterForm() {
         <input
           type="email"
           name="email"
-          placeholder="Email address"
-          aria-label="Email address"
+          placeholder="Your email address"
+          aria-label="Your email address"
           aria-invalid={hasError}
           aria-describedby={hasError ? 'newsletter-error' : undefined}
           required

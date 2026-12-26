@@ -220,25 +220,25 @@ const focusAreas = [
     number: '01',
     title: 'Full-Stack Architecture',
     description:
-      'Type-safe web & mobile applications built with clean, maintainable foundations.',
+      'Thoughtful web and mobile products on foundations teams can build on.',
   },
   {
     number: '02',
     title: 'Cloud & CI/CD',
     description:
-      'Automated delivery pipelines and cost-aware infrastructure designed to scale.',
+      'Smooth releases and cloud foundations built to scale without waste.',
   },
   {
     number: '03',
     title: 'Generative AI',
     description:
-      'Practical AI & Personal Intelligence woven directly into everyday user flows.',
+      'Useful AI, right where it makes the product experience click.',
   },
   {
     number: '04',
     title: 'UI/UX & Quality',
     description:
-      'Pixel-perfect, responsive interfaces backed by rigorous quality assurance.',
+      'Clean, accessible interfaces with the details tested and dialed in.',
   },
 ]
 
@@ -265,8 +265,7 @@ export default async function Home() {
             Full-Stack &amp; Cloud Architect · Generative AI
           </div>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Architecting reliable software, cloud systems, and AI-enabled
-            products.
+            I build digital products that feel effortless and work hard.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
             I’m Rizky Ramadhan, based in the Jakarta Metropolitan Area. I
@@ -279,14 +278,14 @@ export default async function Home() {
               href="/projects"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
             >
-              Explore projects
+              See what I’ve built
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <Link
               href="/about"
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
             >
-              About me
+              Meet Rizky
             </Link>
             <div className="flex items-center gap-5 sm:ml-2">
               <SocialLink
@@ -337,7 +336,7 @@ export default async function Home() {
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Selected Work</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Products &amp; systems built for real-world use.
+              Digital products with real-world impact.
             </h2>
           </div>
           <Link
@@ -392,7 +391,7 @@ export default async function Home() {
             <div className="max-w-xl">
               <p className="text-sm font-medium text-primary">Capabilities</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                End-to-end engineering from interface to cloud.
+                From first click to cloud, I make the whole thing work.
               </h2>
             </div>
             <Link
@@ -447,7 +446,7 @@ export default async function Home() {
                 <div>
                   <p className="text-sm font-medium text-primary">Writing</p>
                   <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-                    Latest articles
+                    Latest thinking
                   </h2>
                 </div>
                 <Link
@@ -475,7 +474,7 @@ export default async function Home() {
                   Open for collaboration
                 </p>
                 <h2 className="mt-2 text-base font-semibold text-foreground">
-                  Have an ambitious project or tech talk in mind?
+                  Got a big idea or a tech talk brewing?
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   Let’s connect to build scalable web applications, cloud
