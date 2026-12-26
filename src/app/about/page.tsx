@@ -12,6 +12,12 @@ import {
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
+import {
+  INFLUENTIAL_BOOKS,
+  INFLUENTIAL_PEOPLE,
+  INFLUENTIAL_PODCASTS,
+  type InfluenceItem,
+} from '@/lib/influences'
 
 function SocialLink({
   className,
@@ -45,6 +51,60 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
         d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"
       />
     </svg>
+  )
+}
+
+function InfluenceGroup({
+  heading,
+  items,
+  variant,
+}: {
+  heading: string
+  items: InfluenceItem[]
+  variant: 'person' | 'book' | 'podcast'
+}) {
+  const imageFrameClass =
+    variant === 'person'
+      ? 'size-12 rounded-full'
+      : variant === 'book'
+        ? 'h-14 w-11 rounded'
+        : 'size-12 rounded'
+
+  return (
+    <div>
+      <h3 className="text-base font-semibold text-foreground">{heading}</h3>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {items.map((item) => (
+          <li key={item.name} className="flex items-start gap-4 py-4">
+            <div
+              className={clsx(
+                'relative flex-none overflow-hidden border border-border bg-muted',
+                imageFrameClass,
+              )}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="56px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-foreground">
+                {item.name}
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-primary">
+                {item.subtitle}
+              </p>
+              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                {item.note}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -395,6 +455,71 @@ export default function About() {
                 <li>Arabic — Elementary</li>
               </ul>
             </div>
+          </div>
+        </Section>
+
+        <Section title="Interests & Activities">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {[
+              {
+                number: '01',
+                title: 'Community & Tech Talks',
+                description:
+                  'Organizing local developer meetups, mentoring peers in campus labs, and sharing practical AI and web engineering sessions.',
+              },
+              {
+                number: '02',
+                title: 'Experimental Prototyping',
+                description:
+                  'Testing new full-stack combinations, refining developer starter kits, and exploring applied AI workflows at Matcha Labs.',
+              },
+              {
+                number: '03',
+                title: 'Editorial UI & Systems',
+                description:
+                  'Studying clean typography, layout rhythm, and subtle micro-interactions that keep digital interfaces calm and readable.',
+              },
+              {
+                number: '04',
+                title: 'Reading & Coffee',
+                description:
+                  'Stepping away from the screen with books on software architecture, product thinking, and a quiet cup of coffee.',
+              },
+            ].map((item) => (
+              <div key={item.number} className="border-t border-border pt-4">
+                <p className="font-mono text-xs text-primary">{item.number}</p>
+                <h3 className="mt-2 text-sm font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Influences">
+          <div className="space-y-10">
+            <p className="text-sm leading-6 text-muted-foreground">
+              The people, books, and podcasts that shaped how I think about
+              software systems, interface craft, and technology.
+            </p>
+            <InfluenceGroup
+              heading="People"
+              items={INFLUENTIAL_PEOPLE}
+              variant="person"
+            />
+            <InfluenceGroup
+              heading="Books"
+              items={INFLUENTIAL_BOOKS}
+              variant="book"
+            />
+            <InfluenceGroup
+              heading="Podcasts"
+              items={INFLUENTIAL_PODCASTS}
+              variant="podcast"
+            />
           </div>
         </Section>
       </div>
