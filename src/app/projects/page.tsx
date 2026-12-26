@@ -140,7 +140,7 @@ export default async function Projects() {
                       </ul>
                     </div>
                     <Link
-                      href={project.externalLinks[0]?.href ?? 'https://ryzmdn.net'}
+                      href={`/projects/${project.slug}`}
                       className="inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary"
                     >
                       {project.ctaLabel}

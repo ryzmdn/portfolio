@@ -1,0 +1,57 @@
+import { ProjectLayout } from '@/components/ProjectLayout'
+
+export const project = {
+  number: '01',
+  order: 1,
+  slug: 'matcha-labs',
+  name: 'Matcha Labs',
+  category: 'Product engineering · Independent practice',
+  summary:
+    'Independent engineering studio turning early-stage ideas into production-ready web platforms and reusable developer templates.',
+  challenge:
+    'Early-stage ideas often need to move quickly from a rough concept to a coherent product without losing sight of maintainability.',
+  approach:
+    'I shape the product scope, establish a clear technical foundation, and build reusable patterns that support both experimentation and future growth.',
+  impact:
+    'Creates a repeatable path from concept to working software, while giving each project a foundation that can evolve beyond its first release.',
+  role: 'Founder · Project manager · Full-stack engineer',
+  tags: [
+    'Product strategy',
+    'Full-stack development',
+    'Cloud architecture',
+    'AI integration',
+  ],
+  featured: true,
+  metrics: [
+    { value: 'End-to-End', label: 'Architecture to deployment' },
+    { value: 'Modular', label: 'Reusable starter foundations' },
+    { value: 'Type-Safe', label: 'Full-stack Next.js baseline' },
+  ],
+  externalLinks: [],
+  ctaLabel: 'Read case study',
+}
+
+export const metadata = {
+  title: project.name,
+  description: project.summary,
+}
+
+export default (props) => <ProjectLayout project={project} {...props} />
+
+Matcha Labs is my independent product engineering practice where I explore modern web architectures, craft reusable starter templates, and ship focused digital products from initial concept to production.
+
+## The Challenge
+
+Early-stage concepts frequently stall between prototype and production. Teams either spend too much time wiring repetitive boilerplate—authentication, styling tokens, type-safe APIs, and CI/CD—or cut corners that make the codebase difficult to extend once real users arrive.
+
+## The Approach
+
+Rather than treating every build as a one-off experiment, Matcha Labs standardizes on a modular, specification-first workflow:
+
+- **Composable Architecture:** Shared TypeScript contracts, clean App Router boundaries, and predictable state patterns.
+- **Token-Driven UI:** Accessible, theme-aware design primitives built on Tailwind CSS so visual consistency scales naturally.
+- **Automated Delivery:** Strict linting, type checking, and cloud deployment pipelines configured from day one.
+
+## The Impact
+
+This foundation shortens the path from idea to production-ready software while keeping every repository maintainable, testable, and ready for iterative growth.

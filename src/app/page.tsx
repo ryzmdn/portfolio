@@ -369,7 +369,7 @@ export default async function Home() {
           {featuredProjects.map((project) => (
             <FadeInItem key={project.slug} className="flex">
               <Link
-                href={`/projects#${project.slug}`}
+                href={`/projects/${project.slug}`}
                 className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/40"
               >
                 <div>

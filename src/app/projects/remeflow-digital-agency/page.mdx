@@ -1,0 +1,57 @@
+import { ProjectLayout } from '@/components/ProjectLayout'
+
+export const project = {
+  number: '02',
+  order: 2,
+  slug: 'remeflow-digital-agency',
+  name: 'RemeFlow Digital Agency',
+  category: 'Commerce · Digital products',
+  summary:
+    'Integrated digital asset storefront connecting checkout webhooks, automated license provisioning, and secure file delivery.',
+  challenge:
+    'Digital goods need a purchase journey that feels straightforward for customers and dependable for the people managing the catalog.',
+  approach:
+    'I connected the storefront experience with payment processing, automated asset delivery, and license management as one end-to-end workflow.',
+  impact:
+    'Reduces manual work after checkout and gives customers a clearer path from purchase to accessing their licensed files.',
+  role: 'Product design · Full-stack development · Automation',
+  tags: [
+    'E-commerce',
+    'Payment workflows',
+    'License management',
+    'Automation',
+  ],
+  featured: true,
+  metrics: [
+    { value: 'Automated', label: 'Post-checkout fulfillment' },
+    { value: 'Idempotent', label: 'Webhook payment verification' },
+    { value: 'Unified', label: 'Storefront & licensing flow' },
+  ],
+  externalLinks: [],
+  ctaLabel: 'Read case study',
+}
+
+export const metadata = {
+  title: project.name,
+  description: project.summary,
+}
+
+export default (props) => <ProjectLayout project={project} {...props} />
+
+RemeFlow Digital Agency needed an integrated e-commerce platform capable of selling digital assets while eliminating manual order verification and spreadsheet-based license tracking.
+
+## The Challenge
+
+As digital product catalogs grow, manual payment confirmation and email-based file delivery quickly create bottlenecks and support overhead. Customers expect immediate access after checkout, while operators need reliable license traceability.
+
+## The Approach
+
+I designed and implemented an automated end-to-end fulfillment pipeline:
+
+- **Signed Webhook Verification:** Transactions are validated server-side before any entitlement is unlocked.
+- **Automated License Provisioning:** Unique license keys are generated and bound to each verified order and product tier.
+- **Controlled Asset Delivery:** Buyers access their downloads through a clean account dashboard rather than exposed static links.
+
+## The Impact
+
+Operational overhead after checkout dropped significantly, giving the team a dependable catalog workflow and giving customers an instant, frictionless path from payment to download.

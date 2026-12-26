@@ -65,8 +65,8 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
       { value: 'End-to-End', label: 'Architecture to deployment' },
       { value: 'Modular', label: 'Reusable starter foundations' },
     ],
-    externalLinks: [{ href: 'https://ryzmdn.net', label: 'Visit website' }],
-    ctaLabel: 'Visit Matcha Labs',
+    externalLinks: [],
+    ctaLabel: 'Read case study',
   },
   {
     number: '02',
@@ -94,8 +94,8 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
       { value: 'Automated', label: 'Post-checkout fulfillment' },
       { value: 'Unified', label: 'Payments & licensing flow' },
     ],
-    externalLinks: [{ href: 'https://ryzmdn.net', label: 'Visit storefront' }],
-    ctaLabel: 'Explore the project',
+    externalLinks: [],
+    ctaLabel: 'Read case study',
   },
   {
     number: '03',
@@ -123,8 +123,8 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
       { value: 'Institutional', label: 'LPM quality workflows' },
       { value: 'Structured', label: 'Academic evaluation records' },
     ],
-    externalLinks: [{ href: 'https://ryzmdn.net', label: 'Project overview' }],
-    ctaLabel: 'Project overview',
+    externalLinks: [],
+    ctaLabel: 'Read case study',
   },
   {
     number: '04',
@@ -147,8 +147,8 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
       { value: 'Multi-Device', label: 'Responsive design coverage' },
       { value: 'Global', label: 'International client delivery' },
     ],
-    externalLinks: [{ href: 'https://ryzmdn.net', label: 'View showcase' }],
-    ctaLabel: 'View selected work',
+    externalLinks: [],
+    ctaLabel: 'Read case study',
   },
   {
     number: '05',
@@ -171,8 +171,8 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
       { value: 'School-Wide', label: 'Student literacy access' },
       { value: 'Community', label: 'Collaborative execution' },
     ],
-    externalLinks: [{ href: 'https://ryzmdn.net', label: 'Read initiative' }],
-    ctaLabel: 'Learn about the initiative',
+    externalLinks: [],
+    ctaLabel: 'Read case study',
   },
 ]
 
