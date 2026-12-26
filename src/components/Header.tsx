@@ -5,12 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
-import {
-  Popover,
-  PopoverButton,
-  PopoverBackdrop,
-  PopoverPanel,
-} from '@headlessui/react'
+import { Popover } from '@base-ui/react/popover'
 import clsx from 'clsx'
 import { ChevronDown, X, MoonIcon, SunIcon } from 'lucide-react'
 
@@ -25,50 +20,50 @@ function MobileNavItem({
 }) {
   return (
     <li>
-      <PopoverButton as={Link} href={href} className="block py-2">
+      <Popover.Close
+        nativeButton={false}
+        render={<Link href={href} className="block py-2" />}
+      >
         {children}
-      </PopoverButton>
+      </Popover.Close>
     </li>
   )
 }
 
-function MobileNavigation(
-  props: React.ComponentPropsWithoutRef<typeof Popover>,
-) {
+function MobileNavigation(props: { className?: string }) {
   return (
-    <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur hover:ring-foreground/20">
-        Menu
-        <ChevronDown className="ml-3 h-auto w-2 stroke-muted-foreground group-hover:stroke-foreground" />
-      </PopoverButton>
-      <PopoverBackdrop
-        transition
-        className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm duration-150 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in"
-      />
-      <PopoverPanel
-        focus
-        transition
-        className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-popover p-8 ring-1 ring-border duration-150 data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in"
-      >
-        <div className="flex flex-row-reverse items-center justify-between">
-          <PopoverButton aria-label="Close menu" className="-m-1 p-1">
-            <X className="size-6 text-muted-foreground" />
-          </PopoverButton>
-          <h2 className="text-sm font-medium text-muted-foreground">
-            Navigation
-          </h2>
-        </div>
-        <nav className="mt-6">
-          <ul className="-my-2 divide-y divide-border text-base text-popover-foreground">
-            <MobileNavItem href="/about">About</MobileNavItem>
-            <MobileNavItem href="/articles">Articles</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
-            <MobileNavItem href="/community">Community</MobileNavItem>
-            <MobileNavItem href="/expertise">Expertise</MobileNavItem>
-          </ul>
-        </nav>
-      </PopoverPanel>
-    </Popover>
+    <div {...props}>
+      <Popover.Root>
+        <Popover.Trigger className="group flex items-center rounded-full bg-card/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur hover:ring-foreground/20">
+          Menu
+          <ChevronDown className="ml-3 h-auto w-2 stroke-muted-foreground group-hover:stroke-foreground" />
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Backdrop className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0" />
+          <Popover.Positioner className="fixed inset-x-4 top-8 z-50">
+            <Popover.Popup className="origin-top rounded-3xl bg-popover p-8 ring-1 ring-border transition duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
+              <div className="flex flex-row-reverse items-center justify-between">
+                <Popover.Close aria-label="Close menu" className="-m-1 p-1">
+                  <X className="size-6 text-muted-foreground" />
+                </Popover.Close>
+                <h2 className="text-sm font-medium text-muted-foreground">
+                  Navigation
+                </h2>
+              </div>
+              <nav className="mt-6">
+                <ul className="-my-2 divide-y divide-border text-base text-popover-foreground">
+                  <MobileNavItem href="/about">About</MobileNavItem>
+                  <MobileNavItem href="/articles">Articles</MobileNavItem>
+                  <MobileNavItem href="/projects">Projects</MobileNavItem>
+                  <MobileNavItem href="/community">Community</MobileNavItem>
+                  <MobileNavItem href="/expertise">Expertise</MobileNavItem>
+                </ul>
+              </nav>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
+    </div>
   )
 }
 
