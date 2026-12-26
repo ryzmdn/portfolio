@@ -2,10 +2,10 @@ import Image, { type ImageProps } from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
+import { NewsletterForm } from '@/components/NewsletterForm'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -15,7 +15,7 @@ import {
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 import { getFeaturedProjects } from '@/lib/projects'
-import { MailIcon, ArrowRightIcon, BriefcaseIcon } from 'lucide-react'
+import { ArrowRightIcon, BriefcaseIcon } from 'lucide-react'
 
 const gallery = [
   {
@@ -65,35 +65,6 @@ function SocialLink({
     <Link className="group -m-1 p-1" {...props}>
       <Icon className="h-5 w-5 fill-muted-foreground transition group-hover:fill-foreground" />
     </Link>
-  )
-}
-
-function Newsletter() {
-  return (
-    <form
-      action="/thank-you"
-      className="rounded-2xl border border-border bg-card/40 p-6"
-    >
-      <h2 className="flex text-sm font-semibold text-foreground">
-        <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Stay up to date</span>
-      </h2>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Get notified when I publish new essays on architecture, cloud, and AI.
-      </p>
-      <div className="mt-6 flex">
-        <input
-          type="email"
-          placeholder="Email address"
-          aria-label="Email address"
-          required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-input bg-card px-3 py-[calc(--spacing(2)-1px)] shadow-xs placeholder:text-muted-foreground focus:border-ring focus:ring-4 focus:ring-ring/20 focus:outline-hidden sm:text-sm"
-        />
-        <Button type="submit" className="ml-3 flex-none">
-          Join
-        </Button>
-      </div>
-    </form>
   )
 }
 
@@ -485,7 +456,7 @@ export default async function Home() {
 
             <FadeIn delay={0.1} className="space-y-8 lg:pl-16 xl:pl-24">
               <Resume />
-              <Newsletter />
+              <NewsletterForm />
               <div className="rounded-2xl border border-border bg-card/40 p-6">
                 <p className="text-xs font-medium text-primary">
                   Open for collaboration
