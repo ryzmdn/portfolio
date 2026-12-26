@@ -7,9 +7,10 @@ import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { Popover } from '@base-ui/react/popover'
 import clsx from 'clsx'
-import { ChevronDown, X, MoonIcon, SunIcon } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 
 import { Container } from '@/components/Container'
+import { AnimatedThemeToggler } from '@/components/theme-toggle'
 
 function MobileNavItem({
   href,
@@ -120,15 +121,12 @@ function ThemeToggle() {
   )
 
   return (
-    <button
-      type="button"
+    <AnimatedThemeToggler
+      theme={mounted && resolvedTheme === 'dark' ? 'dark' : 'light'}
+      onThemeChange={(nextTheme) => setTheme(nextTheme)}
       aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
-      className="group rounded-full bg-card/90 px-3 py-2 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur transition hover:ring-foreground/20"
-      onClick={() => setTheme(otherTheme)}
-    >
-      <SunIcon className="size-6 fill-muted stroke-muted-foreground transition group-hover:fill-accent group-hover:stroke-foreground dark:hidden" />
-      <MoonIcon className="hidden size-6 fill-muted stroke-muted-foreground transition group-hover:stroke-foreground dark:block" />
-    </button>
+      className="group flex rounded-full bg-card/90 p-2 size-9 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur transition hover:ring-foreground/20 [&_svg]:size-full [&_svg]:text-muted-foreground [&_svg]:transition hover:[&_svg]:text-foreground"
+    />
   )
 }
 
