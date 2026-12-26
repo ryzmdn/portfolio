@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
+import heroImage from '@/images/projects/global-ui-templates-hero.svg'
+import gridImage from '@/images/projects/global-ui-templates-grid.svg'
 
 export const project = {
   number: '04',
@@ -17,10 +19,24 @@ export const project = {
   role: 'UI/UX design · Prototyping · Front-end development',
   tags: ['Responsive UI', 'Design systems', 'Prototyping', 'Accessibility'],
   featured: false,
+  heroImage: {
+    src: heroImage,
+    alt: 'Global UI Templates responsive desktop and mobile layout system',
+  },
+  gallery: [
+    {
+      src: heroImage,
+      alt: 'Desktop and mobile responsive template composition',
+    },
+    {
+      src: gridImage,
+      alt: 'Modular UI component and layout pattern library',
+    },
+  ],
   metrics: [
-    { value: 'Multi-Device', label: 'Responsive design coverage' },
-    { value: 'Accessible', label: 'Semantic & keyboard-ready UI' },
-    { value: 'Global', label: 'International client delivery' },
+    { value: '4 Platforms', label: 'Contra, Upwork, Envato, Freelancer' },
+    { value: 'Multi-Device', label: 'Responsive viewport coverage' },
+    { value: 'WCAG-Ready', label: 'Accessible semantic markup' },
   ],
   externalLinks: [],
   ctaLabel: 'Read case study',

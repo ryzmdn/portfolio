@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
+import heroImage from '@/images/projects/remeflow-digital-agency-hero.svg'
+import flowImage from '@/images/projects/remeflow-digital-agency-flow.svg'
 
 export const project = {
   number: '02',
@@ -22,10 +24,24 @@ export const project = {
     'Automation',
   ],
   featured: true,
+  heroImage: {
+    src: heroImage,
+    alt: 'RemeFlow Digital Agency storefront catalog and tier selection interface',
+  },
+  gallery: [
+    {
+      src: heroImage,
+      alt: 'RemeFlow digital product catalog and pricing layout',
+    },
+    {
+      src: flowImage,
+      alt: 'RemeFlow automated webhook verification and license provisioning flow',
+    },
+  ],
   metrics: [
-    { value: 'Automated', label: 'Post-checkout fulfillment' },
+    { value: 'Instant', label: 'Automated license delivery' },
     { value: 'Idempotent', label: 'Webhook payment verification' },
-    { value: 'Unified', label: 'Storefront & licensing flow' },
+    { value: 'Zero Manual', label: 'Post-checkout fulfillment' },
   ],
   externalLinks: [],
   ctaLabel: 'Read case study',

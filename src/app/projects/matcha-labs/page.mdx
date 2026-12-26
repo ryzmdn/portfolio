@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
+import heroImage from '@/images/projects/matcha-labs-hero.svg'
+import systemImage from '@/images/projects/matcha-labs-system.svg'
 
 export const project = {
   number: '01',
@@ -22,10 +24,24 @@ export const project = {
     'AI integration',
   ],
   featured: true,
+  heroImage: {
+    src: heroImage,
+    alt: 'Matcha Labs modular full-stack workspace and starter architecture overview',
+  },
+  gallery: [
+    {
+      src: heroImage,
+      alt: 'Matcha Labs project dashboard and component architecture preview',
+    },
+    {
+      src: systemImage,
+      alt: 'Matcha Labs end-to-end delivery pipeline from specification to deployment',
+    },
+  ],
   metrics: [
     { value: 'End-to-End', label: 'Architecture to deployment' },
-    { value: 'Modular', label: 'Reusable starter foundations' },
-    { value: 'Type-Safe', label: 'Full-stack Next.js baseline' },
+    { value: '100% Typed', label: 'Shared TypeScript contracts' },
+    { value: 'Zero-Config', label: 'CI/CD & lint pipeline' },
   ],
   externalLinks: [],
   ctaLabel: 'Read case study',

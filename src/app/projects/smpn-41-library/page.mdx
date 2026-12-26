@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
+import heroImage from '@/images/projects/smpn-41-library-hero.svg'
+import catalogImage from '@/images/projects/smpn-41-library-catalog.svg'
 
 export const project = {
   number: '05',
@@ -17,10 +19,24 @@ export const project = {
   role: 'Community initiative · Digital support',
   tags: ['Literacy', 'Information organization', 'Community collaboration'],
   featured: false,
+  heroImage: {
+    src: heroImage,
+    alt: 'SMPN 41 school library catalog and literacy space organization',
+  },
+  gallery: [
+    {
+      src: heroImage,
+      alt: 'SMPN 41 library resource discovery and catalog structure',
+    },
+    {
+      src: catalogImage,
+      alt: 'Digital book tracking and category index overview',
+    },
+  ],
   metrics: [
     { value: 'School-Wide', label: 'Student literacy access' },
-    { value: 'Organized', label: 'Catalog & space structure' },
-    { value: 'Published', label: 'Documented community impact' },
+    { value: 'Structured', label: 'Book & catalog organization' },
+    { value: 'Published', label: 'Community service documentation' },
   ],
   externalLinks: [],
   ctaLabel: 'Read case study',

@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
+import heroImage from '@/images/projects/unpam-lpm-quality-system-hero.svg'
+import auditImage from '@/images/projects/unpam-lpm-quality-system-audit.svg'
 
 export const project = {
   number: '03',
@@ -22,10 +24,24 @@ export const project = {
     'Web administration',
   ],
   featured: true,
+  heroImage: {
+    src: heroImage,
+    alt: 'UNPAM LPM quality assurance portal and academic evaluation records interface',
+  },
+  gallery: [
+    {
+      src: heroImage,
+      alt: 'UNPAM LPM internal quality assurance dashboard and navigation',
+    },
+    {
+      src: auditImage,
+      alt: 'UNPAM LPM academic evaluation analytics and accreditation readiness view',
+    },
+  ],
   metrics: [
-    { value: 'Institutional', label: 'LPM quality workflows' },
-    { value: 'Structured', label: 'Academic evaluation records' },
-    { value: 'Reliable', label: 'Audit & accreditation readiness' },
+    { value: 'University-Wide', label: 'LPM quality assurance scope' },
+    { value: 'Centralized', label: 'Academic evaluation records' },
+    { value: 'Audit-Ready', label: 'Accreditation data governance' },
   ],
   externalLinks: [],
   ctaLabel: 'Read case study',

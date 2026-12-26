@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
@@ -90,6 +91,23 @@ export default async function Projects() {
                     {project.summary}
                   </p>
 
+                  {project.heroImage && (
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="mt-8 block overflow-hidden rounded-2xl border border-border bg-muted transition hover:border-foreground/20"
+                    >
+                      <div className="relative aspect-[16/9]">
+                        <Image
+                          src={project.heroImage.src}
+                          alt={project.heroImage.alt}
+                          fill
+                          sizes="(min-width: 1024px) 54rem, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    </Link>
+                  )}
+
                   <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
                     <div>
                       <dt className="text-sm font-semibold text-foreground">
@@ -114,6 +132,20 @@ export default async function Projects() {
                       <dd className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
                         {project.impact}
                       </dd>
+                      {project.metrics.length > 0 && (
+                        <div className="mt-5 grid gap-4 border-t border-border pt-4 sm:grid-cols-3">
+                          {project.metrics.map((metric) => (
+                            <div key={metric.label}>
+                              <p className="text-sm font-semibold text-foreground">
+                                {metric.value}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {metric.label}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </dl>
 
