@@ -64,10 +64,62 @@ const capabilities = [
 ]
 
 export const metadata: Metadata = {
-    title: 'What I do',
+  title: 'What I do',
   description:
-    'Explore Rizky Ramadhan’s capabilities across full-stack engineering, cloud automation, generative AI, and interface design.',
+    'Explore Rizky Ramadhan’s capabilities across coding, UI/UX design, graphic design, photography, videography, data analytics, and copywriting.',
 }
+
+const disciplines = [
+  {
+    number: '01',
+    name: 'Coding',
+    category: 'Engineering',
+    description:
+      'Building type-safe web and mobile applications, backend APIs, and scalable cloud-ready architectures.',
+  },
+  {
+    number: '02',
+    name: 'UI/UX Design',
+    category: 'Product Design',
+    description:
+      'Translating user needs into intuitive wireframes, interactive prototypes, and accessible design systems.',
+  },
+  {
+    number: '03',
+    name: 'Graphic Design',
+    category: 'Visual Identity',
+    description:
+      'Crafting cohesive visual compositions, brand assets, and editorial layouts grounded in multimedia training.',
+  },
+  {
+    number: '04',
+    name: 'Photography',
+    category: 'Visual Storytelling',
+    description:
+      'Capturing documentary, community, and lifestyle frames with intentional lighting and composition.',
+  },
+  {
+    number: '05',
+    name: 'Videography',
+    category: 'Motion & Story',
+    description:
+      'Producing and editing short-form stories, educational tech reels, and event highlights with clear pacing.',
+  },
+  {
+    number: '06',
+    name: 'Data Analytics',
+    category: 'Insights',
+    description:
+      'Structuring academic, operational, and product datasets into clear metrics that support better decisions.',
+  },
+  {
+    number: '07',
+    name: 'Copywriting',
+    category: 'Communication',
+    description:
+      'Writing crisp product messaging, technical articles, and campaign narratives that resonate with readers.',
+  },
+]
 
 function ArrowIcon() {
   return (
@@ -172,6 +224,44 @@ export default function Expertise() {
             </FadeIn>
           ))}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="disciplines-heading"
+        className="mt-16 sm:mt-20"
+      >
+        <FadeIn className="max-w-xl">
+          <p className="text-sm font-medium text-primary">
+            Multidisciplinary Craft
+          </p>
+          <h2
+            id="disciplines-heading"
+            className="mt-2 text-2xl font-semibold tracking-tight text-foreground"
+          >
+            Engineering, visual storytelling, data, and words.
+          </h2>
+        </FadeIn>
+        <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {disciplines.map((item) => (
+            <FadeInItem
+              key={item.number}
+              className="rounded-2xl border border-border bg-card/40 p-6 transition hover:border-primary/30 hover:bg-primary/5"
+            >
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span className="font-medium text-primary">
+                  {item.category}
+                </span>
+                <span className="font-mono">{item.number}</span>
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-foreground">
+                {item.name}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {item.description}
+              </p>
+            </FadeInItem>
+          ))}
+        </FadeInStagger>
       </section>
 
       <section aria-labelledby="workflow-heading" className="mt-16 sm:mt-20">
