@@ -1,5 +1,13 @@
 import { Layout } from '@/components/Layout'
 import { MotionProvider } from '@/components/Motion'
+import {
+  getMetadataBase,
+  getSiteUrl,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_ROLE,
+  SOCIAL_PROFILES,
+} from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { type Metadata } from 'next'
@@ -12,18 +20,46 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-display',
 })
 
+const siteUrl = getSiteUrl()
+
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: {
-    template: '%s - Rizky Ramadhan',
-    default: 'Rizky Ramadhan - Full-Stack & Cloud Architect',
+    template: `%s - ${SITE_NAME}`,
+    default: `${SITE_NAME} - ${SITE_ROLE}`,
   },
-  description:
-    "I'm Rizky Ramadhan, a Full-Stack & Cloud Architect based in the Jakarta Metropolitan Area, bridging software engineering with Generative AI to build scalable, user-centered digital solutions.",
+  description: SITE_DESCRIPTION,
   alternates: {
+    canonical: '/',
     types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
+      'application/rss+xml': `${siteUrl}/feed.xml`,
     },
   },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: siteUrl,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} - ${SITE_ROLE}`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@ryzmdn',
+    title: `${SITE_NAME} - ${SITE_ROLE}`,
+    description: SITE_DESCRIPTION,
+  },
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE_NAME,
+  jobTitle: SITE_ROLE,
+  description: SITE_DESCRIPTION,
+  url: siteUrl,
+  email: 'mailto:ryzmdn@gmail.com',
+  sameAs: [...SOCIAL_PROFILES],
 }
 
 export default function RootLayout({
@@ -42,6 +78,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex h-full bg-muted/40 text-foreground dark:bg-background">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
