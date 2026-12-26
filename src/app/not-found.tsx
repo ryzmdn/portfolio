@@ -1,5 +1,8 @@
-import { Button } from '@/components/ui/button'
+import Link from 'next/link'
+
+import { buttonVariants } from '@/components/ui/button'
 import { Container } from '@/components/Container'
+import { cn } from '@/lib/utils'
 
 export default function NotFound() {
   return (
@@ -12,9 +15,12 @@ export default function NotFound() {
         <p className="mt-4 text-base text-muted-foreground">
           Sorry, we couldn’t find the page you’re looking for.
         </p>
-        <Button variant="secondary" className="mt-4">
+        <Link
+          href="/"
+          className={cn(buttonVariants({ variant: 'secondary' }), 'mt-4')}
+        >
           Go back home
-        </Button>
+        </Link>
       </div>
     </Container>
   )
