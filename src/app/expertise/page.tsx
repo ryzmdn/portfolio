@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
+import { PROCESS_STEPS } from '@/lib/process'
 
 const capabilities = [
   {
@@ -60,29 +61,6 @@ const capabilities = [
     example: 'Global UI Templates & Systems',
     href: '/projects',
   },
-]
-
-const workflow = [
-  [
-    '01',
-    'Discover',
-    'Understand the audience, constraints, and what a useful outcome looks like.',
-  ],
-  [
-    '02',
-    'Design',
-    'Map the experience and technical shape before committing to implementation details.',
-  ],
-  [
-    '03',
-    'Deliver',
-    'Build in clear, reviewable steps and keep quality visible throughout the work.',
-  ],
-  [
-    '04',
-    'Evolve',
-    'Use feedback and changing needs to guide the next improvements.',
-  ],
 ]
 
 export const metadata: Metadata = {
@@ -209,16 +187,16 @@ export default function Expertise() {
           </h2>
         </FadeIn>
         <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {workflow.map(([number, title, description]) => (
-            <FadeInItem key={number} className="border-t border-border pt-4">
+          {PROCESS_STEPS.map((step) => (
+            <FadeInItem key={step.number} className="border-t border-border pt-4">
               <p className="font-mono text-xs text-muted-foreground">
-                {number}
+                {step.number}
               </p>
               <h3 className="mt-3 text-sm font-semibold text-foreground">
-                {title}
+                {step.title}
               </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {description}
+                {step.description}
               </p>
             </FadeInItem>
           ))}

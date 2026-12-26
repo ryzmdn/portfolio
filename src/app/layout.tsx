@@ -15,7 +15,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: {
     template: '%s - Rizky Ramadhan',
-    default: 'Rizky Ramadhan - Full-Stack & Cloud Architect, AI Alchemist',
+    default: 'Rizky Ramadhan - Full-Stack & Cloud Architect',
   },
   description:
     "I'm Rizky Ramadhan, a Full-Stack & Cloud Architect based in the Jakarta Metropolitan Area, bridging software engineering with Generative AI to build scalable, user-centered digital solutions.",

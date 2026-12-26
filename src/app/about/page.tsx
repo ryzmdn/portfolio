@@ -76,21 +76,18 @@ export default function About() {
           </h1>
           <div className="mt-6 space-y-7 leading-6 text-muted-foreground">
             <p>
-              I&apos;m a Full-Stack Engineer, Cloud Architect, and AI Alchemist.
-              I don&apos;t just write code—I craft scalable, bulletproof system
-              architectures from the ground up. My core strength lies at the
-              intersection of Web and Mobile Development, clean UI/UX,
-              DevOps/Cloud Automation, and robust Quality Assurance, all wrapped
-              in a modern tech stack.
+              I&apos;m a Full-Stack Engineer and Cloud Architect focused on
+              designing reliable, maintainable system architectures from the
+              ground up. My core strength lies at the intersection of Web and
+              Mobile Development, clean UI/UX, DevOps/Cloud Automation, and
+              disciplined Quality Assurance.
             </p>
             <p>
-              To me, AI is no longer the future—it is today&apos;s baseline. I
-              actively infuse Generative AI and Personal Intelligence into every
-              product layer, creating user experiences that are not only
-              personal, but genuinely intelligent. From designing smooth CI/CD
-              pipelines and optimizing cloud workloads to ensuring bug-free
-              releases through rigorous QA, I build high-performance products
-              ready to scale to millions of users.
+              I treat AI as a practical engineering baseline, integrating
+              Generative AI and context-aware intelligence into product
+              workflows where it meaningfully improves usability. From CI/CD
+              pipelines and cloud workload optimization to automated QA, I build
+              systems engineered for production reliability and growth.
             </p>
             <p>
               Currently pursuing my Bachelor of Engineering in Computer Science
@@ -166,6 +163,24 @@ export default function About() {
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
+                  ShopeePay
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Aug 2026 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                SPARK Agent
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Advocating ShopeePay digital products through trend-aware social
+                referral content to support new user growth and digital payment
+                adoption.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
                   Matcha Labs
                 </h3>
                 <span className="text-sm text-muted-foreground">
@@ -177,8 +192,8 @@ export default function About() {
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Leading experimental full-stack builds, crafting modern
-                developer templates, and shipping real-world web platforms that
-                deliver measurable impact.
+                developer templates, and shipping web platforms with practical
+                product impact.
               </p>
             </li>
             <li>
@@ -213,46 +228,78 @@ export default function About() {
                 Freelance Web Designer &amp; Developer
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Crafting pixel-perfect UI templates, wireframes, interactive
-                prototypes, and responsive, high-converting web applications for
-                global clients.
+                Crafting responsive UI templates, wireframes, interactive
+                prototypes, and high-converting web applications for
+                international clients.
               </p>
             </li>
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  ShopeePay · Novo Club by Paragon Corp · Google
+                  Novo Club by Paragon Corp
                 </h3>
                 <span className="text-sm text-muted-foreground">
-                  Apr 2026 – Present
+                  Apr 2026 – Oct 2026
                 </span>
               </div>
               <p className="mt-1 text-sm font-medium text-primary">
-                SPARK Agent · Community Associate · Google Student Ambassador
+                Community Associate · Top 300 Sociopreneur
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Driving digital product adoption, youth leadership initiatives
-                (Top 300 Sociopreneur), and campus-wide Google AI education and
-                brand advocacy.
+                Accelerated youth leadership and soft skills development through
+                collaborative campus and community programs.
               </p>
             </li>
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  Coding Camp powered by DBS Foundation &amp; MS Digital
-                  Printing
+                  Google
                 </h3>
                 <span className="text-sm text-muted-foreground">
-                  2021 – Jul 2026
+                  Apr 2026 – Aug 2026
                 </span>
               </div>
               <p className="mt-1 text-sm font-medium text-primary">
-                Full-Stack Web Developer Cohort · IT Associate
+                Google Student Ambassador
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Completed intensive end-to-end web development training from UI
-                slicing to back-end logic, building on early IT and digital
-                operations experience.
+                Selected among 81,000+ applicants nationwide to lead campus-wide
+                Google technology education and weekly Google AI content.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Coding Camp powered by DBS Foundation
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Feb 2026 – Jul 2026
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Full-Stack Web Developer Cohort
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Completed intensive end-to-end web development training covering
+                UI implementation, back-end logic, and industry coding
+                standards.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  MS Digital Printing
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Oct 2021 – Dec 2021
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Information Technology Associate
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Aligned operational workflows with digital design preparation and
+                print production quality standards.
               </p>
             </li>
           </ul>

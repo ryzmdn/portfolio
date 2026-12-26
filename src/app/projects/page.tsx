@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
+import { PROCESS_STEPS } from '@/lib/process'
 import { getAllProjects } from '@/lib/projects'
 
 export const metadata: Metadata = {
@@ -194,33 +195,17 @@ export default async function Projects() {
               Useful work starts with understanding the people behind it.
             </h2>
           </div>
-          <FadeInStagger className="grid gap-6 sm:grid-cols-3">
-            {[
-              [
-                '01',
-                'Understand',
-                'Map the user need, constraints, and the outcome that matters.',
-              ],
-              [
-                '02',
-                'Build',
-                'Choose a practical approach and turn it into a clear, maintainable experience.',
-              ],
-              [
-                '03',
-                'Improve',
-                'Use feedback and real usage to refine what is working and what comes next.',
-              ],
-            ].map(([number, title, description]) => (
-              <FadeInItem key={number} className="border-t border-border pt-4">
+          <FadeInStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((step) => (
+              <FadeInItem key={step.number} className="border-t border-border pt-4">
                 <p className="font-mono text-xs text-muted-foreground">
-                  {number}
+                  {step.number}
                 </p>
                 <h3 className="mt-3 text-sm font-semibold text-foreground">
-                  {title}
+                  {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {description}
+                  {step.description}
                 </p>
               </FadeInItem>
             ))}

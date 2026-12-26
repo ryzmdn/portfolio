@@ -14,6 +14,7 @@ import {
 } from '@/components/SocialIcons'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
+import { PROCESS_STEPS } from '@/lib/process'
 import { getFeaturedProjects } from '@/lib/projects'
 import { ArrowRightIcon, BriefcaseIcon } from 'lucide-react'
 
@@ -131,20 +132,20 @@ function Resume() {
       },
     },
     {
-      company: 'Google Developers Group',
-      title: 'Community Associate',
-      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/google-developers-svgrepo-com_nnakwg.svg',
-      start: { label: 'Apr 2026', dateTime: '2026-04-01' },
+      company: 'Matcha Labs',
+      title: 'Founder & Project Manager',
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/MATCHALABS_tyqt25.jpg',
+      start: { label: 'Jul 2026', dateTime: '2026-07-01' },
       end: {
         label: 'Present',
         dateTime: currentIsoDate,
       },
     },
     {
-      company: 'Matcha Labs',
-      title: 'Founder & Project Manager',
-      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/MATCHALABS_tyqt25.jpg',
-      start: { label: 'Jul 2026', dateTime: '2026-07-01' },
+      company: 'Google Developers Group',
+      title: 'Community Associate',
+      logo: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797493699/google-developers-svgrepo-com_nnakwg.svg',
+      start: { label: 'Apr 2026', dateTime: '2026-04-01' },
       end: {
         label: 'Present',
         dateTime: currentIsoDate,
@@ -182,22 +183,16 @@ function Resume() {
 }
 
 function Photos() {
-  const rotations = [
-    'rotate-2',
-    '-rotate-2',
-    'rotate-2',
-    'rotate-2',
-    '-rotate-2',
-  ]
+  const rotations = ['-rotate-2', 'rotate-1', 'rotate-2']
+  const featuredGallery = gallery.slice(0, 3)
 
   return (
     <div className="mt-16 sm:mt-20">
       <FadeInStagger
-        immediate
         faster
         className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8"
       >
-        {gallery.map((image, imageIndex) => (
+        {featuredGallery.map((image, imageIndex) => (
           <FadeInItem
             key={image.src}
             className={clsx(
@@ -267,16 +262,17 @@ export default async function Home() {
         <FadeIn immediate className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-primary" />
-            Full-Stack &amp; Cloud Architect · AI Alchemist
+            Full-Stack &amp; Cloud Architect · Generative AI
           </div>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Architecting scalable software, cloud systems, and AI-native
+            Architecting reliable software, cloud systems, and AI-enabled
             products.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-            I’m Rizky Ramadhan, based in the Jakarta Metropolitan Area. I bridge
-            full-stack engineering with Generative AI, clean UI/UX, and cloud
-            automation to build intelligent, user-centered digital solutions.
+            I’m Rizky Ramadhan, based in the Jakarta Metropolitan Area. I
+            combine full-stack engineering, clean UI/UX, cloud automation, and
+            applied Generative AI to build maintainable, user-centered digital
+            products.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
@@ -318,10 +314,11 @@ export default async function Home() {
         </FadeIn>
       </Container>
 
-      <Photos />
-
-      <Container className="mt-20 sm:mt-24">
-        <FadeInStagger className="grid grid-cols-2 gap-6 border-y border-border py-8 sm:grid-cols-4">
+      <Container className="mt-16 sm:mt-20">
+        <FadeInStagger
+          immediate
+          className="grid grid-cols-2 gap-6 border-y border-border py-8 sm:grid-cols-4"
+        >
           {highlights.map((item) => (
             <FadeInItem key={item.label}>
               <p className="text-2xl font-semibold tracking-tight text-foreground">
@@ -335,12 +332,12 @@ export default async function Home() {
         </FadeInStagger>
       </Container>
 
-      <Container className="mt-20 sm:mt-24">
+      <Container className="mt-16 sm:mt-20">
         <FadeIn className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Selected Work</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Products &amp; systems built for real-world scale.
+              Products &amp; systems built for real-world use.
             </h2>
           </div>
           <Link
@@ -387,6 +384,8 @@ export default async function Home() {
         </FadeInStagger>
       </Container>
 
+      <Photos />
+
       <Container className="mt-20 sm:mt-24">
         <div className="border-t border-border pt-16 sm:pt-20">
           <FadeIn className="flex flex-wrap items-end justify-between gap-4">
@@ -423,6 +422,20 @@ export default async function Home() {
               </FadeInItem>
             ))}
           </FadeInStagger>
+
+          <FadeIn className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-muted/40 px-5 py-3.5 text-xs">
+            <span className="font-medium text-foreground">
+              Delivery process
+            </span>
+            <ol className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted-foreground">
+              {PROCESS_STEPS.map((step) => (
+                <li key={step.number} className="flex items-center gap-1.5">
+                  <span className="font-mono text-primary">{step.number}</span>
+                  <span>{step.title}</span>
+                </li>
+              ))}
+            </ol>
+          </FadeIn>
         </div>
       </Container>
 
