@@ -10,21 +10,21 @@ A personal portfolio for Rizky Ramadhan, a Jakarta-based full-stack engineer and
 
 ## Pages and routes
 
-| Route                                                                | Purpose and content                                                                                                                                                                                      |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                                                  | Landing page with hero introduction, social links, profile highlights, three featured projects, three-photo strip, four capability areas, four-stage delivery process, latest articles, experience card, Resend-backed newsletter form, and collaboration callout. |
-| `/about`                                                             | Full biography, portrait, social and email links, reverse-chronological work history per organization, education, awards, certifications, skills, and spoken languages.                                   |
-| `/projects`                                                          | Overview of five project case studies sourced from `src/lib/projects.ts` with hero previews, impact metrics, challenge/approach/impact summaries, and links to dedicated case study pages.               |
-| `/projects/<slug>`                                                   | Five dedicated MDX case studies (`matcha-labs`, `remeflow-digital-agency`, `unpam-lpm-quality-system`, `global-ui-templates`, `smpn-41-library`) rendered with `ProjectLayout`.                          |
-| `/expertise`                                                         | Four capability areas—full-stack engineering, cloud automation, generative AI, and interface design—plus examples and the shared four-stage working process (`Discover`, `Design`, `Deliver`, `Evolve`).   |
-| `/community`                                                         | Four community and education roles, three community principles, and a related article link.                                                                                                              |
-| `/articles`                                                          | All published articles, sorted newest first, with titles, dates, summaries, and links to the full posts.                                                                                                 |
-| `/articles/<slug>`                                                   | Five MDX technical articles rendered with `ArticleLayout` and explicit navigation back to `/articles`.                                                                                                   |
-| `/thank-you`                                                         | Newsletter confirmation page reached only after a successful Resend Audience subscription via Server Action.                                                                                              |
-| `/feed.xml`                                                          | RSS 2.0 feed serialized directly from MDX article sources with `s-maxage=3600, stale-while-revalidate=86400`.                                                                                             |
-| `/opengraph-image`                                                   | Dynamically generated Open Graph card (`1200x630`) using `next/og`.                                                                                                                                      |
-| `/sitemap.xml` & `/robots.txt`                                       | Generated XML sitemap (including all static routes, project slugs, and article slugs) and robots directives.                                                                                             |
-| Any unmatched route                                                  | Custom 404 page with a functional `Link` back to `/`.                                                                                                                                                    |
+| Route                          | Purpose and content                                                                                                                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                            | Landing page with hero introduction, social links, profile highlights, three featured projects, three-photo strip, four capability areas, four-stage delivery process, latest articles, experience card, Resend-backed newsletter form, and collaboration callout. |
+| `/about`                       | Full biography, portrait, social and email links, reverse-chronological work history per organization, education, awards, certifications, skills, and spoken languages.                                                                                            |
+| `/projects`                    | Overview of five project case studies sourced from `src/lib/projects.ts` with hero previews, impact metrics, challenge/approach/impact summaries, and links to dedicated case study pages.                                                                         |
+| `/projects/<slug>`             | Five dedicated MDX case studies (`matcha-labs`, `remeflow-digital-agency`, `unpam-lpm-quality-system`, `global-ui-templates`, `smpn-41-library`) rendered with `ProjectLayout`.                                                                                    |
+| `/expertise`                   | Four capability areas—full-stack engineering, cloud automation, generative AI, and interface design—plus examples and the shared four-stage working process (`Discover`, `Design`, `Deliver`, `Evolve`).                                                           |
+| `/community`                   | Four community and education roles, three community principles, and a related article link.                                                                                                                                                                        |
+| `/articles`                    | All published articles, sorted newest first, with titles, dates, summaries, and links to the full posts.                                                                                                                                                           |
+| `/articles/<slug>`             | Five MDX technical articles rendered with `ArticleLayout` and explicit navigation back to `/articles`.                                                                                                                                                             |
+| `/thank-you`                   | Newsletter confirmation page reached only after a successful Resend Audience subscription via Server Action.                                                                                                                                                       |
+| `/feed.xml`                    | RSS 2.0 feed serialized directly from MDX article sources with `s-maxage=3600, stale-while-revalidate=86400`.                                                                                                                                                      |
+| `/opengraph-image`             | Dynamically generated Open Graph card (`1200x630`) using `next/og`.                                                                                                                                                                                                |
+| `/sitemap.xml` & `/robots.txt` | Generated XML sitemap (including all static routes, project slugs, and article slugs) and robots directives.                                                                                                                                                       |
+| Any unmatched route            | Custom 404 page with a functional `Link` back to `/`.                                                                                                                                                                                                              |
 
 ## Content, assets, and external services
 
@@ -36,11 +36,11 @@ A personal portfolio for Rizky Ramadhan, a Jakarta-based full-stack engineer and
 
 ## Environment variables
 
-| Variable               | Required | Purpose                                                                 |
-| ---------------------- | -------- | ----------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Yes      | Canonical base URL for metadata, `sitemap.xml`, `robots.txt`, and RSS.  |
-| `RESEND_API_KEY`       | Yes      | Resend API key used by the newsletter `subscribe` Server Action.        |
-| `RESEND_AUDIENCE_ID`   | Yes      | Target Resend Audience ID for newsletter subscribers.                   |
+| Variable               | Required | Purpose                                                                |
+| ---------------------- | -------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Yes      | Canonical base URL for metadata, `sitemap.xml`, `robots.txt`, and RSS. |
+| `RESEND_API_KEY`       | Yes      | Resend API key used by the newsletter `subscribe` Server Action.       |
+| `RESEND_AUDIENCE_ID`   | Yes      | Target Resend Audience ID for newsletter subscribers.                  |
 
 ## Technical specification
 

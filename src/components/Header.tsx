@@ -40,9 +40,9 @@ function MobileNavigation(props: { className?: string }) {
           <ChevronDown className="ml-3 h-auto w-2 stroke-muted-foreground group-hover:stroke-foreground" />
         </Popover.Trigger>
         <Popover.Portal>
-          <Popover.Backdrop className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0" />
+          <Popover.Backdrop className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
           <Popover.Positioner className="fixed inset-x-4 top-8 z-50">
-            <Popover.Popup className="origin-top rounded-3xl bg-popover p-8 ring-1 ring-border transition duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
+            <Popover.Popup className="origin-top rounded-3xl bg-popover p-8 ring-1 ring-border transition duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
               <div className="flex flex-row-reverse items-center justify-between">
                 <Popover.Close aria-label="Close menu" className="-m-1 p-1">
                   <X className="size-6 text-muted-foreground" />
@@ -125,7 +125,7 @@ function ThemeToggle() {
       theme={mounted && resolvedTheme === 'dark' ? 'dark' : 'light'}
       onThemeChange={(nextTheme) => setTheme(nextTheme)}
       aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
-      className="group flex rounded-full bg-card/90 p-2 size-9 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur transition hover:ring-foreground/20 [&_svg]:size-full [&_svg]:text-muted-foreground [&_svg]:transition hover:[&_svg]:text-foreground"
+      className="group flex size-9 rounded-full bg-card/90 p-2 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur transition hover:ring-foreground/20 [&_svg]:size-full [&_svg]:text-muted-foreground [&_svg]:transition hover:[&_svg]:text-foreground"
     />
   )
 }

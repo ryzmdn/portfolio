@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Rizky Ramadhan'
 export const SITE_ROLE = 'Full-Stack Engineer & Cloud Architect'
 export const SITE_DESCRIPTION =
-  "I’m Rizky Ramadhan, a Jakarta-based full-stack engineer and cloud architect building thoughtful digital products with reliable engineering, clean UX, and practical AI."
+  'I’m Rizky Ramadhan, a Jakarta-based full-stack engineer and cloud architect building thoughtful digital products with reliable engineering, clean UX, and practical AI.'
 
 export const SOCIAL_PROFILES = [
   'https://github.com/ryzmdn',

@@ -34,8 +34,7 @@ function formatInlineMarkdown(text: string): string {
   )
   formatted = formatted.replace(
     /\[([^\]]+)\]\(([^)]+)\)/g,
-    (_match, label: string, url: string) =>
-      `<a href="${url}">${label}</a>`,
+    (_match, label: string, url: string) => `<a href="${url}">${label}</a>`,
   )
   formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   formatted = formatted.replace(/\*([^*]+)\*/g, '<em>$1</em>')
@@ -52,7 +51,10 @@ function extractMdxBody(source: string): string {
     return source
   }
 
-  return lines.slice(defaultExportIndex + 1).join('\n').trim()
+  return lines
+    .slice(defaultExportIndex + 1)
+    .join('\n')
+    .trim()
 }
 
 function markdownToHtml(markdown: string): string {
@@ -77,7 +79,9 @@ function markdownToHtml(markdown: string): string {
         index += 1
       }
       index += 1
-      htmlParts.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`)
+      htmlParts.push(
+        `<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`,
+      )
       continue
     }
 

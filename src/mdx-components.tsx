@@ -181,11 +181,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {...props}
       />
     ),
-    img: ({
-      src,
-      alt = '',
-      className,
-    }: ComponentPropsWithoutRef<'img'>) => {
+    img: ({ src, alt = '', className }: ComponentPropsWithoutRef<'img'>) => {
       if (typeof src !== 'string') {
         return null
       }

@@ -24,20 +24,12 @@ const gallery = [
     alt: 'Rizky Ramadhan at a developer community meetup in Jakarta',
   },
   {
-    src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492838/SAVE_20261121_203712_dr1w7n.jpg',
+    src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492826/IMG_20260731_142814_iwhw4v.jpg',
     alt: 'Collaborating with student developers during a campus tech session',
   },
   {
     src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492832/IMG_20260429_163410_cgkjcy.jpg',
     alt: 'Google Student Ambassador program workshop and community activity',
-  },
-  {
-    src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492826/IMG_20260731_142814_iwhw4v.jpg',
-    alt: 'Engineering and design collaboration session',
-  },
-  {
-    src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1797492819/IMG_20261125_152605_kfxqfb.jpg',
-    alt: 'Technology community gathering and networking event',
   },
 ]
 
@@ -196,7 +188,7 @@ function Photos() {
           <FadeInItem
             key={image.src}
             className={clsx(
-              'relative aspect-9/10 w-44 flex-none overflow-hidden rounded-xl bg-muted transition-transform duration-300 ease-out hover:scale-[1.03] sm:w-72 sm:rounded-2xl',
+              'relative aspect-3/4 w-44 flex-none overflow-hidden rounded-xl bg-muted transition-transform duration-300 ease-out hover:scale-[1.03] sm:w-72 sm:rounded-2xl',
               rotations[imageIndex % rotations.length],
             )}
           >
@@ -205,7 +197,6 @@ function Photos() {
               alt={image.alt}
               fill
               loading="lazy"
-              sizes="(min-width: 640px) 18rem, 11rem"
               className="absolute inset-0 size-full object-cover"
             />
           </FadeInItem>

@@ -196,7 +196,10 @@ export default async function Projects() {
           </div>
           <FadeInStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
-              <FadeInItem key={step.number} className="border-t border-border pt-4">
+              <FadeInItem
+                key={step.number}
+                className="border-t border-border pt-4"
+              >
                 <p className="font-mono text-xs text-muted-foreground">
                   {step.number}
                 </p>

@@ -1,5 +1,8 @@
 import { Layout } from '@/components/Layout'
 import { MotionProvider } from '@/components/Motion'
+import appleTouchIcon from '@/images/favicon/apple-touch-icon.png'
+import favicon16 from '@/images/favicon/favicon-16x16.png'
+import favicon32 from '@/images/favicon/favicon-32x32.png'
 import {
   getMetadataBase,
   getSiteUrl,
@@ -34,6 +37,13 @@ export const metadata: Metadata = {
     types: {
       'application/rss+xml': `${siteUrl}/feed.xml`,
     },
+  },
+  icons: {
+    icon: [
+      { url: favicon16.src, sizes: '16x16', type: 'image/png' },
+      { url: favicon32.src, sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: appleTouchIcon.src, sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',

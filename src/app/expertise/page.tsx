@@ -226,10 +226,7 @@ export default function Expertise() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="disciplines-heading"
-        className="mt-16 sm:mt-20"
-      >
+      <section aria-labelledby="disciplines-heading" className="mt-16 sm:mt-20">
         <FadeIn className="max-w-xl">
           <p className="text-sm font-medium text-primary">
             Multidisciplinary Craft
@@ -278,7 +275,10 @@ export default function Expertise() {
         </FadeIn>
         <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step) => (
-            <FadeInItem key={step.number} className="border-t border-border pt-4">
+            <FadeInItem
+              key={step.number}
+              className="border-t border-border pt-4"
+            >
               <p className="font-mono text-xs text-muted-foreground">
                 {step.number}
               </p>
@@ -298,11 +298,11 @@ export default function Expertise() {
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Explore the work</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-            See how the work comes together.
+              See how the work comes together.
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Explore the builds, decisions, and details behind the products and
-            systems I’ve helped ship.
+              Explore the builds, decisions, and details behind the products and
+              systems I’ve helped ship.
             </p>
           </div>
           <Link

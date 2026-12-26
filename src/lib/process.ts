@@ -26,7 +26,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '04',
     title: 'Evolve',
-    description:
-      'Learn from real feedback and keep making the product better.',
+    description: 'Learn from real feedback and keep making the product better.',
   },
 ]

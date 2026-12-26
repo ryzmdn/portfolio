@@ -4,7 +4,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/Motion'
+import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
 import { Section } from '@/components/Section'
 import {
   GitHubIcon,
@@ -108,6 +108,51 @@ function InfluenceGroup({
   )
 }
 
+function Photos() {
+  const gallery = [
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312515/IMG_0088_e3redd.webp',
+      alt: 'Rizky Ramadhan at a developer community meetup in Jakarta',
+    },
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312515/IMG_0453_m0uzdp.webp',
+      alt: 'Collaborating with student developers during a campus tech session',
+    },
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312514/IMG_0073_hlfngh.webp',
+      alt: 'Google Student Ambassador program workshop and community activity',
+    },
+  ]
+
+  const featuredGallery = gallery.slice(0, 3)
+
+  return (
+    <div className="mt-16 sm:mt-20">
+      <FadeInStagger
+        faster
+        className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8"
+      >
+        {featuredGallery.map((image) => (
+          <FadeInItem
+            key={image.src}
+            className={clsx(
+              'relative aspect-9/16 w-44 flex-none overflow-hidden bg-muted transition-transform duration-300 ease-out hover:scale-[1.03] sm:w-72',
+            )}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              loading="lazy"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </FadeInItem>
+        ))}
+      </FadeInStagger>
+    </div>
+  )
+}
+
 export const metadata: Metadata = {
   title: 'About',
   description:
@@ -124,7 +169,6 @@ export default function About() {
               src="https://res.cloudinary.com/dhaonb1vn/image/upload/v1797389217/me_2_ysjief.jpg"
               alt="Me standing in front of the Singapore Flyer, wearing a black jacket and a black cap, with my hands in my pockets."
               fill
-              sizes="(min-width: 1024px) 32rem, 20rem"
               className="aspect-square rotate-3 rounded-2xl bg-muted object-cover transition-transform duration-500 ease-out hover:rotate-1"
             />
           </div>
@@ -192,6 +236,8 @@ export default function About() {
           </ul>
         </FadeIn>
       </div>
+
+      <Photos />
 
       <div className="mt-20 space-y-20 border-t border-border pt-16 sm:mt-24 sm:pt-20">
         <Section title="Experience">
@@ -354,8 +400,8 @@ export default function About() {
                 Information Technology Associate
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Aligned operational workflows with digital design preparation and
-                print production quality standards.
+                Aligned operational workflows with digital design preparation
+                and print production quality standards.
               </p>
             </li>
           </ul>

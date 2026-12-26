@@ -135,7 +135,7 @@ export default function Community() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground">
-              The people and spaces making tech feel more open, useful, and human.
+            The people and spaces making tech feel more open, useful, and human.
           </p>
         </FadeIn>
 

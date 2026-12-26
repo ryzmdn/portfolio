@@ -22,7 +22,7 @@ function Article({ article }: { article: ArticleWithSlug }) {
           {formatDate(article.date)}
         </Card.Eyebrow>
         <Card.Description>{article.description}</Card.Description>
-      <Card.Cta>Get into it</Card.Cta>
+        <Card.Cta>Get into it</Card.Cta>
       </Card>
       <Card.Eyebrow
         as="time"
@@ -36,7 +36,7 @@ function Article({ article }: { article: ArticleWithSlug }) {
 }
 
 export const metadata: Metadata = {
-    title: 'Ideas & notes',
+  title: 'Ideas & notes',
   description:
     'All of my long-form thoughts on full-stack architecture, cloud automation, UI/UX, and Generative AI, collected in chronological order.',
 }

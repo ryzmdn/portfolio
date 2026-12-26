@@ -22,7 +22,8 @@ export async function subscribe(
   }
 
   const rawEmail = formData.get('email')
-  const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : ''
+  const email =
+    typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : ''
 
   if (!email || email.length > 254 || !EMAIL_REGEX.test(email)) {
     return {

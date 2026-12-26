@@ -179,15 +179,12 @@ const PROJECT_REGISTRY: ProjectMeta[] = [
 async function importProjectFromMdx(
   projectFilename: string,
 ): Promise<ProjectWithSlug> {
-  const { project } = (await import(
-    `../app/projects/${projectFilename}`
-  )) as {
+  const { project } = (await import(`../app/projects/${projectFilename}`)) as {
     default: React.ComponentType
     project: Omit<ProjectMeta, 'slug'> & { slug?: string }
   }
 
-  const slug =
-    project.slug ?? projectFilename.replace(/(\/page)?\.mdx$/, '')
+  const slug = project.slug ?? projectFilename.replace(/(\/page)?\.mdx$/, '')
 
   return {
     ...project,
