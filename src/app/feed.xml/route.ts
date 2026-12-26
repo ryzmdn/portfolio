@@ -1,17 +1,34 @@
-import assert from 'assert'
-import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
-import glob from 'fast-glob'
 
-export async function GET(req: Request) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+import { getAllArticlesWithHtml } from '@/lib/articles'
+import { SITE_NAME } from '@/lib/site'
 
-  if (!siteUrl) {
-    throw Error('Missing NEXT_PUBLIC_SITE_URL environment variable')
+export async function GET() {
+  const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+
+  if (!rawSiteUrl) {
+    return new Response('Missing NEXT_PUBLIC_SITE_URL environment variable', {
+      status: 503,
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+      },
+    })
+  }
+
+  let siteUrl: string
+  try {
+    siteUrl = new URL(rawSiteUrl).toString().replace(/\/$/, '')
+  } catch {
+    return new Response('Invalid NEXT_PUBLIC_SITE_URL environment variable', {
+      status: 503,
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+      },
+    })
   }
 
   const author = {
-    name: 'Rizky Ramadhan',
+    name: SITE_NAME,
     email: 'ryzmdn@gmail.com',
   }
 
@@ -30,44 +47,28 @@ export async function GET(req: Request) {
     },
   })
 
-  const articleFilenames = await glob('*/page.mdx', {
-    cwd: './src/app/articles',
-  })
-  const articleIds = articleFilenames.map((filename) =>
-    filename.replace(/\/page\.mdx$/, ''),
-  )
+  const articles = await getAllArticlesWithHtml()
 
-  for (const id of articleIds) {
-    const url = String(new URL(`/articles/${id}`, req.url))
-    const html = await (await fetch(url)).text()
-    const $ = cheerio.load(html)
-
-    const publicUrl = `${siteUrl}/articles/${id}`
-    const article = $('article').first()
-    const title = article.find('h1').first().text()
-    const date = article.find('time').first().attr('datetime')
-    const content = article.find('[data-mdx-content]').first().html()
-
-    assert(typeof title === 'string')
-    assert(typeof date === 'string')
-    assert(typeof content === 'string')
+  for (const article of articles) {
+    const publicUrl = `${siteUrl}/articles/${article.slug}`
 
     feed.addItem({
-      title,
+      title: article.title,
       id: publicUrl,
       link: publicUrl,
-      content,
+      description: article.description,
+      content: article.contentHtml,
       author: [author],
       contributor: [author],
-      date: new Date(date),
+      date: new Date(article.date),
     })
   }
 
   return new Response(feed.rss2(), {
     status: 200,
     headers: {
-      'content-type': 'application/xml',
-      'cache-control': 's-maxage=31556952',
+      'content-type': 'application/xml; charset=utf-8',
+      'cache-control': 's-maxage=3600, stale-while-revalidate=86400',
     },
   })
 }

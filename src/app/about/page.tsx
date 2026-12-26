@@ -4,7 +4,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/Motion'
+import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
 import { Section } from '@/components/Section'
 import {
   GitHubIcon,
@@ -12,6 +12,12 @@ import {
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
+import {
+  INFLUENTIAL_BOOKS,
+  INFLUENTIAL_PEOPLE,
+  INFLUENTIAL_PODCASTS,
+  type InfluenceItem,
+} from '@/lib/influences'
 
 function SocialLink({
   className,
@@ -48,6 +54,105 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+function InfluenceGroup({
+  heading,
+  items,
+  variant,
+}: {
+  heading: string
+  items: InfluenceItem[]
+  variant: 'person' | 'book' | 'podcast'
+}) {
+  const imageFrameClass =
+    variant === 'person'
+      ? 'size-12 rounded-full'
+      : variant === 'book'
+        ? 'h-14 w-11 rounded'
+        : 'size-12 rounded'
+
+  return (
+    <div>
+      <h3 className="text-base font-semibold text-foreground">{heading}</h3>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {items.map((item) => (
+          <li key={item.name} className="flex items-start gap-4 py-4">
+            <div
+              className={clsx(
+                'relative flex-none overflow-hidden border border-border bg-muted',
+                imageFrameClass,
+              )}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="56px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-foreground">
+                {item.name}
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-primary">
+                {item.subtitle}
+              </p>
+              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                {item.note}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Photos() {
+  const gallery = [
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312515/IMG_0088_e3redd.webp',
+      alt: 'Rizky Ramadhan at a developer community meetup in Jakarta',
+    },
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312515/IMG_0453_m0uzdp.webp',
+      alt: 'Collaborating with student developers during a campus tech session',
+    },
+    {
+      src: 'https://res.cloudinary.com/dhaonb1vn/image/upload/v1798312514/IMG_0073_hlfngh.webp',
+      alt: 'Google Student Ambassador program workshop and community activity',
+    },
+  ]
+
+  const featuredGallery = gallery.slice(0, 3)
+
+  return (
+    <div className="mt-16 sm:mt-20">
+      <FadeInStagger
+        faster
+        className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8"
+      >
+        {featuredGallery.map((image) => (
+          <FadeInItem
+            key={image.src}
+            className={clsx(
+              'relative aspect-9/16 w-44 flex-none overflow-hidden bg-muted transition-transform duration-300 ease-out hover:scale-[1.03] sm:w-72',
+            )}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              loading="lazy"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </FadeInItem>
+        ))}
+      </FadeInStagger>
+    </div>
+  )
+}
+
 export const metadata: Metadata = {
   title: 'About',
   description:
@@ -64,33 +169,25 @@ export default function About() {
               src="https://res.cloudinary.com/dhaonb1vn/image/upload/v1797389217/me_2_ysjief.jpg"
               alt="Me standing in front of the Singapore Flyer, wearing a black jacket and a black cap, with my hands in my pockets."
               fill
-              sizes="(min-width: 1024px) 32rem, 20rem"
               className="aspect-square rotate-3 rounded-2xl bg-muted object-cover transition-transform duration-500 ease-out hover:rotate-1"
             />
           </div>
         </FadeIn>
         <FadeIn immediate className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            I&apos;m Rizky Ramadhan. I live in Greater Jakarta, where I
-            architect intelligent systems.
+            I&apos;m Rizky Ramadhan, a Jakarta-based engineer who makes complex
+            ideas work in the real world.
           </h1>
           <div className="mt-6 space-y-7 leading-6 text-muted-foreground">
             <p>
-              I&apos;m a Full-Stack Engineer, Cloud Architect, and AI Alchemist.
-              I don&apos;t just write code—I craft scalable, bulletproof system
-              architectures from the ground up. My core strength lies at the
-              intersection of Web and Mobile Development, clean UI/UX,
-              DevOps/Cloud Automation, and robust Quality Assurance, all wrapped
-              in a modern tech stack.
+              I&apos;m a full-stack engineer and cloud architect who cares about
+              the whole experience: useful flows, clean interfaces, dependable
+              systems, and code that stays easy to work with.
             </p>
             <p>
-              To me, AI is no longer the future—it is today&apos;s baseline. I
-              actively infuse Generative AI and Personal Intelligence into every
-              product layer, creating user experiences that are not only
-              personal, but genuinely intelligent. From designing smooth CI/CD
-              pipelines and optimizing cloud workloads to ensuring bug-free
-              releases through rigorous QA, I build high-performance products
-              ready to scale to millions of users.
+              AI belongs in a product when it makes a real task easier. I bring
+              that same practical mindset to cloud automation, delivery, and QA:
+              reduce busywork, protect reliability, and leave room to grow.
             </p>
             <p>
               Currently pursuing my Bachelor of Engineering in Computer Science
@@ -140,6 +237,8 @@ export default function About() {
         </FadeIn>
       </div>
 
+      <Photos />
+
       <div className="mt-20 space-y-20 border-t border-border pt-16 sm:mt-24 sm:pt-20">
         <Section title="Experience">
           <ul className="space-y-10">
@@ -166,6 +265,24 @@ export default function About() {
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
+                  ShopeePay
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Aug 2026 – Present
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                SPARK Agent
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Advocating ShopeePay digital products through trend-aware social
+                referral content to support new user growth and digital payment
+                adoption.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
                   Matcha Labs
                 </h3>
                 <span className="text-sm text-muted-foreground">
@@ -177,8 +294,8 @@ export default function About() {
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Leading experimental full-stack builds, crafting modern
-                developer templates, and shipping real-world web platforms that
-                deliver measurable impact.
+                developer templates, and shipping web platforms with practical
+                product impact.
               </p>
             </li>
             <li>
@@ -213,46 +330,78 @@ export default function About() {
                 Freelance Web Designer &amp; Developer
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Crafting pixel-perfect UI templates, wireframes, interactive
-                prototypes, and responsive, high-converting web applications for
-                global clients.
+                Crafting responsive UI templates, wireframes, interactive
+                prototypes, and high-converting web applications for
+                international clients.
               </p>
             </li>
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  ShopeePay · Novo Club by Paragon Corp · Google
+                  Novo Club by Paragon Corp
                 </h3>
                 <span className="text-sm text-muted-foreground">
-                  Apr 2026 – Present
+                  Apr 2026 – Oct 2026
                 </span>
               </div>
               <p className="mt-1 text-sm font-medium text-primary">
-                SPARK Agent · Community Associate · Google Student Ambassador
+                Community Associate · Top 300 Sociopreneur
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Driving digital product adoption, youth leadership initiatives
-                (Top 300 Sociopreneur), and campus-wide Google AI education and
-                brand advocacy.
+                Accelerated youth leadership and soft skills development through
+                collaborative campus and community programs.
               </p>
             </li>
             <li>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  Coding Camp powered by DBS Foundation &amp; MS Digital
-                  Printing
+                  Google
                 </h3>
                 <span className="text-sm text-muted-foreground">
-                  2021 – Jul 2026
+                  Apr 2026 – Aug 2026
                 </span>
               </div>
               <p className="mt-1 text-sm font-medium text-primary">
-                Full-Stack Web Developer Cohort · IT Associate
+                Google Student Ambassador
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Completed intensive end-to-end web development training from UI
-                slicing to back-end logic, building on early IT and digital
-                operations experience.
+                Selected among 81,000+ applicants nationwide to lead campus-wide
+                Google technology education and weekly Google AI content.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  Coding Camp powered by DBS Foundation
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Feb 2026 – Jul 2026
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Full-Stack Web Developer Cohort
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Completed intensive end-to-end web development training covering
+                UI implementation, back-end logic, and industry coding
+                standards.
+              </p>
+            </li>
+            <li>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-foreground">
+                  MS Digital Printing
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  Oct 2021 – Dec 2021
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-primary">
+                Information Technology Associate
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Aligned operational workflows with digital design preparation
+                and print production quality standards.
               </p>
             </li>
           </ul>
@@ -352,6 +501,71 @@ export default function About() {
                 <li>Arabic — Elementary</li>
               </ul>
             </div>
+          </div>
+        </Section>
+
+        <Section title="Interests & Activities">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {[
+              {
+                number: '01',
+                title: 'Community & Tech Talks',
+                description:
+                  'Organizing local developer meetups, mentoring peers in campus labs, and sharing practical AI and web engineering sessions.',
+              },
+              {
+                number: '02',
+                title: 'Experimental Prototyping',
+                description:
+                  'Testing new full-stack combinations, refining developer starter kits, and exploring applied AI workflows at Matcha Labs.',
+              },
+              {
+                number: '03',
+                title: 'Editorial UI & Systems',
+                description:
+                  'Studying clean typography, layout rhythm, and subtle micro-interactions that keep digital interfaces calm and readable.',
+              },
+              {
+                number: '04',
+                title: 'Reading & Coffee',
+                description:
+                  'Stepping away from the screen with books on software architecture, product thinking, and a quiet cup of coffee.',
+              },
+            ].map((item) => (
+              <div key={item.number} className="border-t border-border pt-4">
+                <p className="font-mono text-xs text-primary">{item.number}</p>
+                <h3 className="mt-2 text-sm font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Influences">
+          <div className="space-y-10">
+            <p className="text-sm leading-6 text-muted-foreground">
+              The people, books, and podcasts that shaped how I think about
+              software systems, interface craft, and technology.
+            </p>
+            <InfluenceGroup
+              heading="People"
+              items={INFLUENTIAL_PEOPLE}
+              variant="person"
+            />
+            <InfluenceGroup
+              heading="Books"
+              items={INFLUENTIAL_BOOKS}
+              variant="book"
+            />
+            <InfluenceGroup
+              heading="Podcasts"
+              items={INFLUENTIAL_PODCASTS}
+              variant="podcast"
+            />
           </div>
         </Section>
       </div>

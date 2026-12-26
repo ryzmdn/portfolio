@@ -115,7 +115,7 @@ Card.Eyebrow = function CardEyebrow<T extends React.ElementType = 'p'>({
           className="absolute inset-y-0 left-0 flex items-center"
           aria-hidden="true"
         >
-          <span className="h-4 w-0.5 rounded-full bg-border" />
+          <span className="h-4 w-0.5 rounded-full bg-primary/40" />
         </span>
       )}
       {children}
