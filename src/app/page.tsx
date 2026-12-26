@@ -14,6 +14,7 @@ import {
 } from '@/components/SocialIcons'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
+import { getFeaturedProjects } from '@/lib/projects'
 import { MailIcon, ArrowRightIcon, BriefcaseIcon } from 'lucide-react'
 
 const gallery = [
@@ -232,36 +233,6 @@ function Photos() {
   )
 }
 
-const featuredProjects = [
-  {
-    number: '01',
-    name: 'Matcha Labs',
-    category: 'Product Engineering',
-    description:
-      'Independent engineering studio turning early-stage ideas into production-ready web platforms and reusable developer templates.',
-    tags: ['Full-Stack', 'Cloud', 'AI'],
-    href: '/projects',
-  },
-  {
-    number: '02',
-    name: 'RemeFlow Digital Agency',
-    category: 'E-Commerce Automation',
-    description:
-      'Integrated digital asset storefront connecting checkout webhooks, automated license provisioning, and secure file delivery.',
-    tags: ['Next.js', 'Payments', 'Automation'],
-    href: '/projects',
-  },
-  {
-    number: '03',
-    name: 'UNPAM LPM Quality System',
-    category: 'Institutional Systems',
-    description:
-      'Internal quality assurance and academic evaluation platform supporting university accreditation workflows and data governance.',
-    tags: ['Systems', 'Data', 'QA'],
-    href: '/projects',
-  },
-]
-
 const focusAreas = [
   {
     number: '01',
@@ -297,7 +268,11 @@ const highlights = [
 ]
 
 export default async function Home() {
-  const articles = (await getAllArticles()).slice(0, 3)
+  const [allArticles, featuredProjects] = await Promise.all([
+    getAllArticles(),
+    getFeaturedProjects(3),
+  ])
+  const articles = allArticles.slice(0, 3)
 
   return (
     <>
@@ -392,9 +367,9 @@ export default async function Home() {
 
         <FadeInStagger className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {featuredProjects.map((project) => (
-            <FadeInItem key={project.name} className="flex">
+            <FadeInItem key={project.slug} className="flex">
               <Link
-                href={project.href}
+                href={`/projects#${project.slug}`}
                 className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/40"
               >
                 <div>
@@ -406,11 +381,11 @@ export default async function Home() {
                     {project.name}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {project.description}
+                    {project.summary}
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
+                  {project.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"

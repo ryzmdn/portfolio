@@ -3,109 +3,7 @@ import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/Motion'
-
-const projects = [
-  {
-    number: '01',
-    name: 'Matcha Labs',
-    category: 'Product engineering · Independent practice',
-    summary:
-      'A small engineering practice for turning promising ideas into useful, production-minded digital products.',
-    challenge:
-      'Early-stage ideas often need to move quickly from a rough concept to a coherent product without losing sight of maintainability.',
-    approach:
-      'I shape the product scope, establish a clear technical foundation, and build reusable patterns that support both experimentation and future growth.',
-    impact:
-      'Creates a repeatable path from concept to working software, while giving each project a foundation that can evolve beyond its first release.',
-    role: 'Founder · Project manager · Full-stack engineer',
-    stack: [
-      'Product strategy',
-      'Full-stack development',
-      'Cloud architecture',
-      'AI integration',
-    ],
-    href: 'https://ryzmdn.net',
-    label: 'Visit Matcha Labs',
-  },
-  {
-    number: '02',
-    name: 'RemeFlow Digital Agency',
-    category: 'Commerce · Digital products',
-    summary:
-      'An e-commerce experience for discovering and purchasing digital assets, with delivery and licensing built into the flow.',
-    challenge:
-      'Digital goods need a purchase journey that feels straightforward for customers and dependable for the people managing the catalog.',
-    approach:
-      'I connected the storefront experience with payment processing, automated asset delivery, and license management as one end-to-end workflow.',
-    impact:
-      'Reduces manual work after checkout and gives customers a clearer path from purchase to accessing their licensed files.',
-    role: 'Product design · Full-stack development · Automation',
-    stack: [
-      'E-commerce',
-      'Payment workflows',
-      'License management',
-      'Automation',
-    ],
-    href: 'https://ryzmdn.net',
-    label: 'Explore the project',
-  },
-  {
-    number: '03',
-    name: 'UNPAM LPM Quality System',
-    category: 'Education · Internal systems',
-    summary:
-      'An internal quality assurance and academic evaluation platform supporting the work of Universitas Pamulang’s LPM.',
-    challenge:
-      'Quality assurance teams need academic evidence and evaluation information to be organized and accessible across institutional processes.',
-    approach:
-      'I support the information system and academic evaluation data workflows, with attention to reliable administration and practical day-to-day use.',
-    impact:
-      'Helps bring quality assurance information into a more organized digital workflow and supports preparation for academic evaluation and accreditation.',
-    role: 'IT specialist · System administration · Data support',
-    stack: [
-      'Information systems',
-      'Academic data',
-      'Quality assurance',
-      'Web administration',
-    ],
-    href: 'https://ryzmdn.net',
-    label: 'Project overview',
-  },
-  {
-    number: '04',
-    name: 'Global UI Templates & Systems',
-    category: 'Design systems · Client work',
-    summary:
-      'Responsive interface templates, prototypes, and application experiences created for international clients and marketplaces.',
-    challenge:
-      'A polished interface must remain consistent across screens and devices while still fitting the goals and identity of each client.',
-    approach:
-      'I translate requirements into clear page structures, reusable visual patterns, and responsive implementations, iterating from wireframes through delivery.',
-    impact:
-      'Gives clients a coherent interface foundation they can present, adapt, and extend across their digital products.',
-    role: 'UI/UX design · Prototyping · Front-end development',
-    stack: ['Responsive UI', 'Design systems', 'Prototyping', 'Accessibility'],
-    href: 'https://ryzmdn.net',
-    label: 'View selected work',
-  },
-  {
-    number: '05',
-    name: 'SMPN 41 Library Empowerment',
-    category: 'Community · Literacy',
-    summary:
-      'A community initiative focused on making the SMPN 41 school library more welcoming, organized, and useful to students.',
-    challenge:
-      'A school library can have a stronger role in learning when its resources and day-to-day experience are easier for students to navigate.',
-    approach:
-      'I contributed to improving library organization and exploring practical digital support around the library’s literacy activities.',
-    impact:
-      'Supports a more accessible library experience and encourages students to engage with reading and learning resources.',
-    role: 'Community initiative · Digital support',
-    stack: ['Literacy', 'Information organization', 'Community collaboration'],
-    href: 'https://ryzmdn.net',
-    label: 'Learn about the initiative',
-  },
-]
+import { getAllProjects } from '@/lib/projects'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -132,7 +30,9 @@ function ArrowIcon({ className = 'size-4' }: { className?: string }) {
   )
 }
 
-export default function Projects() {
+export default async function Projects() {
+  const projects = await getAllProjects()
+
   return (
     <Container className="mt-16 sm:mt-24">
       <FadeIn immediate>
@@ -169,8 +69,11 @@ export default function Projects() {
       <section aria-label="Project case studies" className="mt-16 sm:mt-20">
         <div className="divide-y divide-border border-y border-border">
           {projects.map((project) => (
-            <FadeIn key={project.number}>
-              <article className="grid gap-8 py-10 sm:py-12 lg:grid-cols-[5rem_minmax(0,1fr)] lg:gap-10">
+            <FadeIn key={project.slug}>
+              <article
+                id={project.slug}
+                className="grid scroll-mt-24 gap-8 py-10 sm:py-12 lg:grid-cols-[5rem_minmax(0,1fr)] lg:gap-10"
+              >
                 <p className="font-mono text-sm text-muted-foreground">
                   /{project.number}
                 </p>
@@ -226,7 +129,7 @@ export default function Projects() {
                         className="flex flex-wrap gap-2"
                         aria-label="Project focus areas"
                       >
-                        {project.stack.map((item) => (
+                        {project.tags.map((item) => (
                           <li
                             key={item}
                             className="rounded-md bg-muted px-2.5 py-1 text-xs text-muted-foreground"
@@ -237,10 +140,10 @@ export default function Projects() {
                       </ul>
                     </div>
                     <Link
-                      href={project.href}
+                      href={project.externalLinks[0]?.href ?? 'https://ryzmdn.net'}
                       className="inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary"
                     >
-                      {project.label}
+                      {project.ctaLabel}
                       <ArrowIcon />
                     </Link>
                   </div>
