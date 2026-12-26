@@ -94,7 +94,7 @@ export default async function Projects() {
                   {project.heroImage && (
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="mt-8 block overflow-hidden rounded-2xl border border-border bg-muted transition hover:border-foreground/20"
+                      className="mt-8 block overflow-hidden rounded-2xl border border-border bg-muted transition hover:border-primary/30"
                     >
                       <div className="relative aspect-[16/9]">
                         <Image
@@ -164,7 +164,7 @@ export default async function Projects() {
                         {project.tags.map((item) => (
                           <li
                             key={item}
-                            className="rounded-md bg-muted px-2.5 py-1 text-xs text-muted-foreground"
+                            className="rounded-md border border-primary/20 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary"
                           >
                             {item}
                           </li>

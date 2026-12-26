@@ -47,7 +47,7 @@ export function ArticleLayout({
                   dateTime={article.date}
                   className="order-first flex items-center text-base text-muted-foreground"
                 >
-                  <span className="h-4 w-0.5 rounded-full bg-border" />
+                  <span className="h-4 w-0.5 rounded-full bg-primary/40" />
                   <span className="ml-3">{formatDate(article.date)}</span>
                 </time>
               </header>

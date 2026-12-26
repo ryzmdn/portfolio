@@ -1,12 +1,16 @@
 import { Layout } from '@/components/Layout'
 import { MotionProvider } from '@/components/Motion'
 import { cn } from '@/lib/utils'
-import { Inter } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import { type Metadata } from 'next'
 import { ThemeProvider } from './providers'
 import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-display',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +34,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn('h-full font-sans antialiased', inter.variable)}
+      className={cn(
+        'h-full font-sans antialiased',
+        inter.variable,
+        spaceGrotesk.variable,
+      )}
       suppressHydrationWarning
     >
       <body className="flex h-full bg-muted/40 text-foreground dark:bg-background">

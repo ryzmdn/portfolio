@@ -357,7 +357,7 @@ export default async function Home() {
             <FadeInItem key={project.slug} className="flex">
               <Link
                 href={`/projects/${project.slug}`}
-                className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/40"
+                className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -375,7 +375,7 @@ export default async function Home() {
                   {project.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+                      className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary"
                     >
                       {tag}
                     </span>
